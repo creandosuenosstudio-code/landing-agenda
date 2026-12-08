@@ -299,6 +299,7 @@ let curDate = new Date();
 let selDate = null, selSlot = null;
 const MONTHS=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
 const DAYS=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+const DAYS_FULL=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
 
 function scrollToBooking(){document.getElementById('booking').scrollIntoView({behavior:'smooth'});}
 
@@ -441,7 +442,7 @@ function selectDay(date){
   const grid=document.getElementById('slotsGrid');
   wrap.style.display='block';
 
-  title.textContent=`${DAYS[date.getDay()]} ${date.getDate()} de ${MONTHS[date.getMonth()]} · Horarios en tu hora local`;
+  title.textContent=`${DAYS_FULL[date.getDay()]} ${date.getDate()} de ${MONTHS[date.getMonth()].toLowerCase()} · Horarios en tu hora local`;
 
   grid.innerHTML='';
   const allSlots = getSlotsForDate(date);
@@ -479,7 +480,7 @@ function selectSlot(slot, el, localLabel){
   document.querySelectorAll('.slot').forEach(s=>s.classList.remove('sel'));
   el.classList.add('sel');
   const tzLabel = getUserTZLabel();
-  document.getElementById('selSummary').textContent=`📅 Presentación de Ruta 500 · ${DAYS[selDate.getDay()]} ${selDate.getDate()} de ${MONTHS[selDate.getMonth()]} · ${localLabel} (tu hora)`;
+  document.getElementById('selSummary').textContent=`📅 Presentación de Ruta 500 · ${DAYS_FULL[selDate.getDay()]} ${selDate.getDate()} de ${MONTHS[selDate.getMonth()].toLowerCase()} · ${localLabel} (tu hora)`;
   trackFunnel('ElegirHorario');
   const form=document.getElementById('bForm');
   form.classList.add('show');
@@ -503,12 +504,18 @@ function submitBooking(){
 
   const localLabel = fmtLocalTime(convertSlotToLocal(selDate, selSlot));
   const tzLabel = getUserTZLabel();
-  const dateStr=`${DAYS[selDate.getDay()]} ${selDate.getDate()} de ${MONTHS[selDate.getMonth()]} de ${selDate.getFullYear()}`;
-  const timeStr=`${localLabel} de mi país · ${fmtTime(selSlot)} hora Colombia`;
-
+  const dateStr=`${DAYS_FULL[selDate.getDay()]} ${selDate.getDate()} de ${MONTHS[selDate.getMonth()].toLowerCase()}`;
+  const [ch,cm]=selSlot.split(':').map(Number);
+  const colLabel = `${String(ch>12?ch-12:(ch===0?12:ch)).padStart(2,'0')}:${String(cm).padStart(2,'0')} ${ch>=12?'PM':'AM'}`;
   const WA_NUMBER = '573003930976';
-  const waMsg = `🕐 ${localLabel} de mi país (${fmtTime(selSlot)} hora Colombia) — ${dateStr}
-Hola, soy ${name} y quiero conocer la comunidad Ruta 500. Reservé mi lugar en la presentación de las ${localLabel} de mi país (${fmtTime(selSlot)} hora Colombia) 🚀`;
+  let waMsg = `Hola, soy ${name} y quiero conocer la comunidad Ruta 500 🚀
+Reservé la presentación en vivo:
+📅 ${dateStr}
+🇨🇴 ${colLabel} hora Colombia`;
+  if(String(localLabel).replace(/\s/g,'').toLowerCase() !== colLabel.replace(/\s/g,'').toLowerCase()){
+    waMsg += `
+🕐 ${localLabel} hora de mi país`;
+  }
   const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(waMsg)}`;
 
   if(typeof fbq !== 'undefined') {
