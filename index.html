@@ -546,11 +546,11 @@ function renderCalendar(){
   for(let i=0;i<first;i++){const el=document.createElement('div');el.className='cd';grid.appendChild(el);}
   const dim=new Date(y,m+1,0).getDate();
   const today=new Date();today.setHours(0,0,0,0);
-  // Se puede agendar hoy y los 3 días siguientes con presentación (el domingo y los bloqueados se saltan)
+  // Se puede agendar hoy y los 2 días siguientes con presentación (el domingo y los bloqueados se saltan)
   const validDays = [];
   let check = new Date(today);
   // empezar desde hoy (no desde mañana)
-  while(validDays.length < 4) {
+  while(validDays.length < 3) {
     if(check.getDay() !== 0 && !isBlockedDate(check)) validDays.push(check.toDateString());
     check.setDate(check.getDate() + 1);
   }
