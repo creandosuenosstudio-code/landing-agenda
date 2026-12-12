@@ -3,7 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Creando Sueños Studio</title>
+<title>Ruta 500 · Monetiza tu música cristiana | Creando Sueños Studio</title>
+<meta name="description" content="Presentación en vivo de Ruta 500: el programa para artistas cristianos que ya lanzaron música y quieren viralizarla y generar ingresos con ella. Reserva tu lugar sin costo.">
+<meta property="og:title" content="Ruta 500 · Monetiza tu música cristiana">
+<meta property="og:description" content="Reserva tu lugar en la presentación en vivo de Ruta 500, para artistas cristianos que quieren generar ingresos con su música.">
 <meta name="theme-color" content="#05050A">
 <link rel="preconnect" href="https://player.vimeo.com">
 <link rel="preconnect" href="https://f.vimeocdn.com">
@@ -120,6 +123,17 @@ hr.div{border:none;border-top:1px solid var(--border);margin:0}
 .cd.avail{cursor:pointer;color:var(--text);transition:all .13s}
 .cd.avail:hover{background:var(--neon-glow);color:var(--neon)}
 .cd.sel{background:rgba(0,200,224,.15);color:var(--neon);font-weight:700;border:1px solid var(--neon);box-shadow:0 0 10px rgba(0,200,224,.2)}
+/* Day picker */
+.days-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:.6rem}
+.day-btn{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:.7rem .3rem;text-align:center;cursor:pointer;transition:all .13s;color:var(--text2);font-family:inherit;display:flex;flex-direction:column;gap:.15rem;align-items:center}
+.day-btn:hover{border-color:var(--neon);color:var(--neon)}
+.day-btn.sel{background:rgba(0,200,224,.12);border-color:var(--neon);color:var(--neon);box-shadow:0 0 10px rgba(0,200,224,.2)}
+.day-name{font-size:.86rem;font-weight:700;text-transform:capitalize}
+.day-date{font-size:.7rem;opacity:.8}
+/* Unmute overlay */
+.unmute{position:absolute;inset:0;z-index:5;display:flex;align-items:flex-end;justify-content:center;padding-bottom:1.2rem;background:transparent;border:none;cursor:pointer;width:100%}
+.unmute span{background:var(--neon);color:#05050A;font-family:inherit;font-weight:800;font-size:.92rem;padding:.7rem 1.3rem;border-radius:999px;box-shadow:0 0 26px rgba(0,200,224,.55);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 /* Slots */
 .slots-wrap{border-top:1px solid var(--border);padding-top:1.1rem;margin-top:1rem}
 .slots-title{font-size:.71rem;color:var(--neon);font-weight:700;margin-bottom:.6rem;text-transform:uppercase;letter-spacing:.07em}
@@ -184,6 +198,8 @@ footer a{color:var(--neon);text-decoration:none}
 .stats-row{flex-direction:column}
 .stat+.stat{border-left:none;border-top:1px solid var(--border2)}
 .slots-grid{grid-template-columns:repeat(3,1fr)}
+.booking-grid>.binfo{order:2}
+.booking-section{padding:2.2rem 1.2rem}
 .hero{padding:3.5rem 1.5rem 2.5rem}
 }
 </style>
@@ -209,21 +225,65 @@ src="https://www.facebook.com/tr?id=1003567662262072&ev=PageView&noscript=1"
 
 <!-- HERO -->
 <div class="hero">
-  <h1>¿Grabas Música Cristiana, pero nadie la escucha?<br><em>Conoce cómo monetizar tus canciones con Ruta 500 🚀💰</em></h1>
+  <h1>¿Llevas años lanzando música cristiana y todavía no te genera ingresos?<br><em>Conoce cómo viralizar y monetizar tus canciones con Ruta 500 🚀💰</em></h1>
 </div>
 
 <!-- VIDEO -->
 <div class="video-wrap">
   <div class="video-container">
-    <iframe id="vimeoPlayer" data-src="https://player.vimeo.com/video/1224172868?badge=0&autopause=0&autoplay=1&muted=1&player_id=0&app_id=58479"
+    <iframe id="vimeoPlayer" src="https://player.vimeo.com/video/1224172868?badge=0&autopause=0&autoplay=1&muted=1&player_id=0&app_id=58479"
       allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" title="VSL CIERRE CITA"></iframe>
+    <button class="unmute" id="unmuteBtn" type="button" onclick="unmuteVideo()" aria-label="Activar el sonido del video"><span>🔊 Toca para activar el sonido</span></button>
   </div>
 </div>
 
 <!-- CTA + SUBTITLE -->
 <div class="hero" style="padding:2rem 2rem 1rem">
   <button class="hero-cta" onclick="scrollToBooking()">Reserva tu lugar en la presentación en vivo de Ruta 500 →</button>
-  <p class="hero-sub" style="margin-top:1.2rem;margin-bottom:0">Este programa es para <strong style="color:var(--text)">cantantes y artistas cristianos</strong> que quieren generar ingresos reales con su música y llegar a más personas — ya tengas canciones lanzadas o estés dando tus primeros pasos.</p>
+  <p class="hero-sub" style="margin-top:1.2rem;margin-bottom:0">Este programa es para <strong style="color:var(--text)">cantantes y artistas cristianos</strong> que ya lanzaron música y quieren viralizarla, generar ingresos reales con ella y construir una marca sólida.</p>
+</div>
+
+<!-- BOOKING -->
+<div class="booking-section" id="booking">
+  <div class="booking-inner">
+    <div class="sec-label">Reserva tu lugar</div>
+    <h2 style="font-size:1.7rem;font-weight:800;margin-bottom:.4rem;letter-spacing:-.01em">Presentación en vivo de Ruta 500</h2>
+    <p style="color:var(--text2);font-size:.87rem">Elige el día y la hora que mejor te quede. <strong style="color:var(--text)">Es una presentación grupal en vivo por Google Meet, junto a otros artistas</strong>, donde te explicamos cómo funciona el programa. No es una clase ni una llamada individual.</p>
+    <div class="booking-grid">
+      <div class="binfo">
+        <h3>¿Qué vas a ver en esta presentación?</h3>
+        <p>Te mostramos cómo funciona Ruta 500 por dentro, qué incluye y casos de éxito de artistas que están logrando resultados con la metodología. Dura unos 45 minutos.</p>
+        <div class="price-box">💳 Reservar tu lugar no tiene costo. <strong>Unirte al programa es con membresía mensual o anual</strong> — en vivo te revelamos el precio con una oferta exclusiva</div>
+        <div class="bdetail"><span>🎥</span><span>Presentación en vivo · Google Meet</span></div>
+        <div class="bdetail"><span>📲</span><span>Recibes el link de acceso por WhatsApp</span></div>
+      </div>
+      <div>
+        <div class="cw" id="calWidget">
+          <div id="calView">
+            <div class="slots-title">1. Elige el día</div>
+            <div class="days-grid" id="daysGrid"></div>
+            <div class="slots-wrap" id="slotsWrap" style="display:none">
+              <div class="slots-title" id="slotsTitle"></div>
+              <div class="slots-grid" id="slotsGrid"></div>
+            </div>
+            <div class="bform" id="bForm">
+              <div class="sel-summary" id="selSummary"></div>
+              <div class="frow">
+                <div class="field"><label>Nombre completo *</label><input type="text" id="fName" placeholder="María González"></div>
+              </div>
+              <label class="consent-check">
+                <input type="checkbox" id="fQualified" onchange="toggleSubmitBtn()">
+                <span>Soy cantante o artista cristiano, y entiendo que Ruta 500 es una comunidad con membresía paga que se presenta en esta sesión. *</span>
+              </label>
+              <p style="font-size:.78rem;color:var(--neon);background:rgba(0,200,224,.08);border:1px solid var(--border2);border-radius:8px;padding:.6rem .8rem;line-height:1.5;margin-bottom:.2rem">⚠️ Te llevaremos a WhatsApp con un mensaje listo. <strong>Envíalo para confirmar tu lugar.</strong></p>
+              <button class="sbtn" id="submitBtn" onclick="submitBooking()" disabled>Reservar mi lugar y confirmar por WhatsApp →</button>
+              <p id="submitHint" style="font-size:.74rem;color:var(--text2);text-align:center;margin-top:.45rem">Marca la casilla para continuar</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
 
 <!-- STATS -->
@@ -268,7 +328,7 @@ src="https://www.facebook.com/tr?id=1003567662262072&ev=PageView&noscript=1"
       <h3>✅ Esto SÍ es para ti si...</h3>
       <ul>
         <li>Ya lanzaste canciones y sientes que "no pasa nada"</li>
-        <li>Estás empezando tu carrera musical y quieres hacerlo bien desde el inicio</li>
+        <li>Llevas años intentándolo y tu música todavía no te deja dinero</li>
         <li>No te llega presupuesto ni oportunidades reales</li>
         <li>No sabes cómo rentabilizar tu música</li>
         <li>No recibes regalías, o esperas que Spotify te pague solo por subir música</li>
@@ -298,7 +358,7 @@ src="https://www.facebook.com/tr?id=1003567662262072&ev=PageView&noscript=1"
 <div class="section">
   <div class="sec-label">Esto dicen de nosotros</div>
   <h2>Artistas reales, resultados reales</h2>
-  <p>Más de 100 artistas de fe en todo el mundo ya confían en Creando Sueños Studio.</p>
+  <p>Creando Sueños Studio ha trabajado con más de 400 ministerios en todo el mundo.</p>
   <div class="testi-videos">
     <div class="tv-trio">
       <div class="tv-trio-item">
@@ -361,55 +421,8 @@ src="https://www.facebook.com/tr?id=1003567662262072&ev=PageView&noscript=1"
   </div>
 </div>
 
-<!-- BOOKING -->
-<div class="booking-section" id="booking">
-  <div class="booking-inner">
-    <div class="sec-label">Reserva tu lugar</div>
-    <h2 style="font-size:1.7rem;font-weight:800;margin-bottom:.4rem;letter-spacing:-.01em">Presentación en vivo de Ruta 500</h2>
-    <p style="color:var(--text2);font-size:.87rem">Elige el día y la hora que mejor te quede. <strong style="color:var(--text)">Es una presentación grupal en vivo por Google Meet, junto a otros artistas</strong>, donde te explicamos cómo funciona el programa. No es una clase ni una llamada individual.</p>
-    <div class="booking-grid">
-      <div class="binfo">
-        <h3>¿Qué vas a ver en esta presentación?</h3>
-        <p>Te mostramos cómo funciona Ruta 500 por dentro, qué incluye y casos de éxito de artistas que están logrando resultados con la metodología. Dura unos 30 minutos.</p>
-        <div class="price-box">💳 Reservar tu lugar no tiene costo. <strong>Unirte al programa es con membresía mensual o anual</strong> — en vivo te revelamos el precio con una oferta exclusiva</div>
-        <div class="bdetail"><span>🎥</span><span>Presentación en vivo · Google Meet</span></div>
-        <div class="bdetail"><span>📲</span><span>Recibes el link de acceso por WhatsApp</span></div>
-      </div>
-      <div>
-        <div class="cw" id="calWidget">
-          <div id="calView">
-            <div class="cw-header">
-              <button class="cw-nav" onclick="changeMonth(-1)">‹</button>
-              <div class="cw-month" id="cwMonth"></div>
-              <button class="cw-nav" onclick="changeMonth(1)">›</button>
-            </div>
-            <div class="cw-grid" id="cwGrid"></div>
-            <div class="slots-wrap" id="slotsWrap" style="display:none">
-              <div class="slots-title" id="slotsTitle"></div>
-              <div class="slots-grid" id="slotsGrid"></div>
-            </div>
-            <div class="bform" id="bForm">
-              <div class="sel-summary" id="selSummary"></div>
-              <div class="frow">
-                <div class="field"><label>Nombre completo *</label><input type="text" id="fName" placeholder="María González"></div>
-              </div>
-              <label class="consent-check">
-                <input type="checkbox" id="fQualified" onchange="toggleSubmitBtn()">
-                <span>Soy cantante o artista cristiano, y entiendo que Ruta 500 es una comunidad con membresía paga que se presenta en esta sesión. *</span>
-              </label>
-              <p style="font-size:.78rem;color:var(--neon);background:rgba(0,200,224,.08);border:1px solid var(--border2);border-radius:8px;padding:.6rem .8rem;line-height:1.5;margin-bottom:.2rem">⚠️ Te llevaremos a WhatsApp con un mensaje listo. <strong>Envíalo para confirmar tu lugar.</strong></p>
-              <button class="sbtn" id="submitBtn" onclick="submitBooking()" disabled>Reservar mi lugar y confirmar por WhatsApp →</button>
-              <p id="submitHint" style="font-size:.74rem;color:var(--text2);text-align:center;margin-top:.45rem">Marca la casilla para continuar</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
 <footer>
-  © 2025 Creando Sueños Studio · Cali, Colombia<br>
+  © 2026 Creando Sueños Studio · Cali, Colombia<br>
   Música cristiana para Latinoamérica y el mundo
 </footer>
 
@@ -444,6 +457,25 @@ function initVimeoPlayer() {
   }
 }
 
+
+// Botón sobre el video: activa el sonido y lo reinicia desde el principio
+function unmuteVideo(){
+  const btn = document.getElementById('unmuteBtn');
+  const iframe = document.getElementById('vimeoPlayer');
+  if(btn) btn.style.display = 'none';
+  try {
+    const player = iframe._vimeoPlayer || (typeof Vimeo !== 'undefined' ? (iframe._vimeoPlayer = new Vimeo.Player(iframe)) : null);
+    if(!player) throw new Error('sin player');
+    player.setMuted(false).catch(()=>{});
+    player.setVolume(1).catch(()=>{});
+    player.setCurrentTime(0).catch(()=>{});
+    player.play().catch(()=>{});
+    trackFunnel('VideoConSonido');
+  } catch(e) {
+    // Si la API de Vimeo no cargó, se recarga el video con sonido y controles visibles
+    iframe.src = iframe.src.replace('muted=1','muted=0');
+  }
+}
 
 let curDate = new Date();
 let selDate = null, selSlot = null;
@@ -536,53 +568,37 @@ function isSlotAvailable(date, slot) {
   return diffHours >= MIN_HOURS_AHEAD;
 }
 
+// Días agendables: los próximos 3 días que todavía tienen al menos un horario disponible
+function getBookableDays(){
+  const days=[]; const base=new Date(); base.setHours(0,0,0,0);
+  for(let i=0;i<14 && days.length<3;i++){
+    const date=new Date(base); date.setDate(base.getDate()+i);
+    if(getSlotsForDate(date).some(s=>isSlotAvailable(date,s))) days.push(date);
+  }
+  return days;
+}
+function dayLabel(date){
+  const today=new Date(); today.setHours(0,0,0,0);
+  const diff=Math.round((date-today)/86400000);
+  if(diff===0) return 'Hoy';
+  if(diff===1) return 'Mañana';
+  return DAYS_FULL[date.getDay()];
+}
 function renderCalendar(){
-  const y=curDate.getFullYear(),m=curDate.getMonth();
-  document.getElementById('cwMonth').textContent=`${MONTHS[m]} ${y}`;
-  const grid=document.getElementById('cwGrid');
+  const grid=document.getElementById('daysGrid');
   grid.innerHTML='';
-  DAYS.forEach(d=>{const el=document.createElement('div');el.className='dl';el.textContent=d;grid.appendChild(el);});
-  const first=new Date(y,m,1).getDay();
-  for(let i=0;i<first;i++){const el=document.createElement('div');el.className='cd';grid.appendChild(el);}
-  const dim=new Date(y,m+1,0).getDate();
-  const today=new Date();today.setHours(0,0,0,0);
-  // Se puede agendar hoy y los 2 días siguientes con presentación (el domingo y los bloqueados se saltan)
-  const validDays = [];
-  let check = new Date(today);
-  // empezar desde hoy (no desde mañana)
-  while(validDays.length < 3) {
-    if(check.getDay() !== 0 && !isBlockedDate(check)) validDays.push(check.toDateString());
-    check.setDate(check.getDate() + 1);
-  }
-  for(let d=1;d<=dim;d++){
-    const date=new Date(y,m,d);
-    const el=document.createElement('div');
-    el.textContent=d;
-    const dow=date.getDay();
-    const isValid = validDays.includes(date.toDateString());
-    if(!isValid){el.className='cd past';}
-    else{el.className='cd avail';if(selDate&&date.toDateString()===selDate.toDateString())el.classList.add('sel');el.onclick=()=>selectDay(date);}
+  getBookableDays().forEach(date=>{
+    const el=document.createElement('button');
+    el.type='button';
+    el.className='day-btn'+(selDate&&date.toDateString()===selDate.toDateString()?' sel':'');
+    el.innerHTML=`<span class="day-name">${dayLabel(date)}</span><span class="day-date">${date.getDate()} de ${MONTHS[date.getMonth()].toLowerCase()}</span>`;
+    el.onclick=()=>selectDay(date,true);
     grid.appendChild(el);
-  }
+  });
 }
 
-function changeMonth(dir){
-  const newDate = new Date(curDate);
-  newDate.setMonth(newDate.getMonth()+dir);
-  const today = new Date();
-  // Solo permitir el mes actual y el siguiente (por si los 2 días hábiles cruzan mes)
-  const maxDate = new Date(today);
-  maxDate.setDate(maxDate.getDate() + 8);
-  if(newDate.getFullYear() < today.getFullYear() ||
-    (newDate.getFullYear() === today.getFullYear() && newDate.getMonth() < today.getMonth())) return;
-  if(newDate.getFullYear() > maxDate.getFullYear() ||
-    (newDate.getFullYear() === maxDate.getFullYear() && newDate.getMonth() > maxDate.getMonth())) return;
-  curDate = newDate;
-  renderCalendar();
-}
-
-function selectDay(date){
-  trackFunnel('ElegirDia');
+function selectDay(date, byUser){
+  if(byUser) trackFunnel('ElegirDia');
   selDate=date; selSlot=null;
   document.getElementById('bForm').classList.remove('show');
   renderCalendar();
@@ -592,7 +608,7 @@ function selectDay(date){
   const grid=document.getElementById('slotsGrid');
   wrap.style.display='block';
 
-  title.textContent=`${DAYS_FULL[date.getDay()]} ${date.getDate()} de ${MONTHS[date.getMonth()].toLowerCase()} · Horarios en tu hora local`;
+  title.textContent=`2. Elige la hora · ${dayLabel(date).toLowerCase()} ${date.getDate()} de ${MONTHS[date.getMonth()].toLowerCase()} · en tu hora local`;
 
   grid.innerHTML='';
   const allSlots = getSlotsForDate(date);
@@ -668,15 +684,25 @@ Reservé la presentación en vivo:
   }
   const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(waMsg)}`;
 
-  if(typeof fbq !== 'undefined') {
-    fbq('track', 'Schedule', {value: 39.00, currency: 'USD'});
-    fbq('track', 'Lead', {value: 39.00, currency: 'USD'});
+  // La conversión se envía una sola vez por visita y se le da un instante para salir antes de saltar a WhatsApp
+  if(!_conversionSent && typeof fbq !== 'undefined') {
+    _conversionSent = true;
+    fbq('track', 'Schedule', {value: 47.00, currency: 'USD'});
+    fbq('track', 'Lead', {value: 47.00, currency: 'USD'});
   }
-
-  window.location.href = waUrl;
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  btn.textContent = 'Abriendo WhatsApp…';
+  setTimeout(() => {
+    window.location.href = waUrl;
+    setTimeout(() => { btn.disabled = false; btn.textContent = 'Reservar mi lugar y confirmar por WhatsApp →'; }, 2000);
+  }, 400);
 }
+let _conversionSent = false;
 
 renderCalendar();
+// Hoy (o el primer día con horarios) queda elegido de entrada: un paso menos
+(function(){ const d = getBookableDays(); if(d.length) selectDay(d[0], false); })();
 </script>
 
 <script>
