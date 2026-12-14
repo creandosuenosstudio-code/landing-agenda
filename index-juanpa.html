@@ -354,11 +354,14 @@ function addSlotRange(slots, startH, startM, endH, endM) {
 }
 
 // Horarios fijos de la clase grupal (hora Colombia). Sin cupo límite — es un evento masivo.
-// Lunes, martes, jueves y viernes: 10am, 12pm, 2pm, 4pm y 6pm · Miércoles: 10am, 12pm y 6pm · Sábado: 10am y 12pm · Domingo: sin clases
+// Lunes, martes, jueves y viernes: 10am, 12pm, 3pm y 6pm · Miércoles: 10am, 12pm y 6pm · Sábado: 10am y 12pm · Domingo: sin clases
 // Fechas bloqueadas (sin clases), formato AAAA-MM-DD. Agrega aquí días que no puedas atender.
 const BLOCKED_DATES = ['2026-10-26', '2026-11-02', '2026-11-16', '2026-12-08'];
 // Horarios bloqueados solo en una fecha: { 'AAAA-MM-DD': ['HH:MM', ...] }
 const BLOCKED_SLOTS = { '2026-11-07': ['12:00'], '2026-11-20': ['19:00'] };
+// Horarios distintos a los habituales solo en una fecha: { 'AAAA-MM-DD': ['HH:MM', ...] }
+// 14 y 15 dic 2026: se respetan las reservas hechas con el horario anterior (2pm y 4pm); desde el 16 rige el nuevo.
+const SLOT_OVERRIDES = { '2026-12-14': ['10:00', '12:00', '14:00', '16:00', '18:00'], '2026-12-15': ['10:00', '12:00', '14:00', '18:00'] };
 function dateKey(date){
   return date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0')+'-'+String(date.getDate()).padStart(2,'0');
 }
@@ -372,9 +375,10 @@ function getSlotsForDate(date) {
 }
 function getBaseSlotsForDate(date) {
   if(isBlockedDate(date)) return [];
+  if(SLOT_OVERRIDES[dateKey(date)]) return SLOT_OVERRIDES[dateKey(date)];
   const dow = date.getDay();
   if(dow === 3) return ['10:00', '12:00', '18:00']; // Miércoles
-  if(dow >= 1 && dow <= 5) return ['10:00', '12:00', '14:00', '16:00', '18:00']; // Lunes, martes, jueves y viernes
+  if(dow >= 1 && dow <= 5) return ['10:00', '12:00', '15:00', '18:00']; // Lunes, martes, jueves y viernes
   if(dow === 6) return ['10:00', '12:00']; // Sábado
   return []; // Domingo: sin clases
 }
