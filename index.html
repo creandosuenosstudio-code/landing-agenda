@@ -274,8 +274,10 @@ src="https://www.facebook.com/tr?id=1003567662262072&ev=PageView&noscript=1"
             <div class="bform" id="bForm">
               <div class="sel-summary" id="selSummary"></div>
               <div class="frow">
-                <div class="field"><label>Nombre completo *</label><input type="text" id="fName" placeholder="María González"></div>
+                <div class="field"><label>Nombre completo *</label><input type="text" id="fName" placeholder="María González" autocomplete="name"></div>
+                <div class="field"><label>Correo electrónico *</label><input type="email" id="fEmail" placeholder="tucorreo@gmail.com" autocomplete="email" inputmode="email" autocapitalize="off"></div>
               </div>
+              <p style="font-size:.72rem;color:var(--text2);line-height:1.5;margin-top:-.3rem">📩 A este correo te llega la invitación de calendario con el link de la sesión. También te enviaremos recordatorios y contenido para tu carrera musical.</p>
               <label class="consent-check">
                 <input type="checkbox" id="fQualified" onchange="toggleSubmitBtn()">
                 <span>Soy cantante o artista cristiano (canto o creo música cristiana). *</span>
@@ -645,7 +647,9 @@ function submitBooking(){
   const name=document.getElementById('fName').value.trim();
   const qualified=document.getElementById('fQualified').checked;
 
+  const email=document.getElementById('fEmail').value.trim().toLowerCase();
   if(!name){alert('Por favor escribe tu nombre completo.');return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){alert('Por favor escribe un correo electrónico válido. Ahí te llega la invitación con el link de la sesión.');return;}
   if(!qualified){alert('Esta sesión es para cantantes y artistas cristianos. Por favor marca la casilla si aplica para ti.');return;}
   if(!selDate||!selSlot){alert('Por favor selecciona una fecha y hora.');return;}
 
@@ -665,6 +669,28 @@ Reservé la presentación en vivo:
   }
   const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(waMsg)}`;
 
+  // La reserva se envía a Make (invitación de calendario + lista de correos). Si falla, no bloquea el salto a WhatsApp.
+  if(!_bookingSent){
+    try {
+      const startDate = convertSlotToLocal(selDate, selSlot);
+      const endDate = new Date(startDate.getTime() + 45*60000);
+      const data = new URLSearchParams({
+        nombre: name,
+        correo: email,
+        fecha_sesion: dateStr,
+        hora_colombia: colLabel,
+        hora_local: String(localLabel),
+        zona_horaria: USER_TZ || '',
+        inicio: `${dateKey(selDate)}T${selSlot}:00-05:00`,
+        fin: endDate.toISOString(),
+        origen: 'landing'
+      });
+      const sent = navigator.sendBeacon ? navigator.sendBeacon(BOOKING_WEBHOOK, data) : false;
+      if(!sent) fetch(BOOKING_WEBHOOK, {method:'POST', body:data, mode:'no-cors', keepalive:true}).catch(()=>{});
+      _bookingSent = true;
+    } catch(e) {}
+  }
+
   // La conversión se envía una sola vez por visita y se le da un instante para salir antes de saltar a WhatsApp
   if(!_conversionSent && typeof fbq !== 'undefined') {
     _conversionSent = true;
@@ -680,6 +706,8 @@ Reservé la presentación en vivo:
   }, 400);
 }
 let _conversionSent = false;
+let _bookingSent = false;
+const BOOKING_WEBHOOK = 'https://hook.us2.make.com/k15h7nqeqr358azp7t6jghpppue9h5wi';
 
 renderCalendar();
 // Hoy (o el primer día con horarios) queda elegido de entrada: un paso menos
