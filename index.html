@@ -277,7 +277,6 @@ src="https://www.facebook.com/tr?id=1003567662262072&ev=PageView&noscript=1"
                 <div class="field"><label>Nombre completo *</label><input type="text" id="fName" placeholder="María González" autocomplete="name"></div>
                 <div class="field"><label>Correo electrónico *</label><input type="email" id="fEmail" placeholder="tucorreo@gmail.com" autocomplete="email" inputmode="email" autocapitalize="off"></div>
               </div>
-              <p style="font-size:.72rem;color:var(--text2);line-height:1.5;margin-top:-.3rem">📩 A este correo te llega la invitación de calendario con el link de la sesión. También te enviaremos recordatorios y contenido para tu carrera musical.</p>
               <label class="consent-check">
                 <input type="checkbox" id="fQualified" onchange="toggleSubmitBtn()">
                 <span>Soy cantante o artista cristiano (canto o creo música cristiana). *</span>
@@ -649,7 +648,7 @@ function submitBooking(){
 
   const email=document.getElementById('fEmail').value.trim().toLowerCase();
   if(!name){alert('Por favor escribe tu nombre completo.');return;}
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){alert('Por favor escribe un correo electrónico válido. Ahí te llega la invitación con el link de la sesión.');return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){alert('Por favor escribe un correo electrónico válido.');return;}
   if(!qualified){alert('Esta sesión es para cantantes y artistas cristianos. Por favor marca la casilla si aplica para ti.');return;}
   if(!selDate||!selSlot){alert('Por favor selecciona una fecha y hora.');return;}
 
