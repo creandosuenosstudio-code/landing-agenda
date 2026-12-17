@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sesión de onboarding con Catalina · Creando Sueños Studio</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#05050A; --surface:#0D0D14; --surface2:#141420; --text:#F5F5FF; --text2:#9494AA;
+    --neon:#00C8E0; --neon2:#00B8FF; --glow:rgba(0,200,224,.18); --border:rgba(0,200,224,.12); --border2:rgba(0,200,224,.28);
+    --ink:#021519; --danger:#FF8A8A;
+  }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; min-height:100vh; background:var(--bg); color:var(--text); font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.5;
+    background-image:radial-gradient(700px 420px at 15% -5%, rgba(0,200,224,.14), transparent 65%), radial-gradient(600px 400px at 100% 100%, rgba(0,184,255,.08), transparent 60%); background-attachment:fixed; }
+  button, input { font:inherit; color:inherit; }
+  .wrap { max-width:1040px; margin:0 auto; padding:40px 18px 56px; }
+  .shell { background:var(--surface); border:1px solid var(--border); border-radius:22px; overflow:hidden; box-shadow:0 0 0 1px rgba(255,255,255,.02), 0 30px 80px rgba(0,0,0,.55), 0 0 90px var(--glow); display:grid; grid-template-columns:300px 1fr; }
+  .hide { display:none !important; }
+
+  /* Panel de información */
+  .info { padding:30px 26px; border-right:1px solid var(--border); background:linear-gradient(180deg, rgba(0,200,224,.06), transparent 55%); }
+  .brand { font-size:11px; letter-spacing:.2em; text-transform:uppercase; font-weight:800; color:var(--neon); }
+  .avatar { width:54px; height:54px; border-radius:50%; margin:0 0 14px; display:grid; place-items:center; font-weight:900; font-size:20px; color:var(--ink); background:linear-gradient(135deg, var(--neon), var(--neon2)); box-shadow:0 0 28px var(--glow); }
+  .avatar.foto { width:100%; height:auto; aspect-ratio:1/1; border-radius:18px; padding:0; overflow:hidden; border:1px solid var(--border2); background:var(--surface2); margin-bottom:18px; }
+  .avatar.foto img { width:100%; height:100%; object-fit:cover; object-position:50% 12%; display:block; }
+  .hola { color:var(--text2); font-size:14px; font-weight:600; margin:0; }
+  .hero { text-align:center; max-width:760px; margin:0 auto 30px; }
+  .hero .brand { display:inline-block; padding:7px 14px; border-radius:999px; border:1px solid var(--border2); background:rgba(0,200,224,.07); }
+  h1 { font-size:clamp(32px, 5.4vw, 54px); line-height:1.06; font-weight:900; letter-spacing:-.03em; margin:18px 0 14px; text-wrap:balance; }
+  h1 em { font-style:normal; background:linear-gradient(135deg, var(--neon), var(--neon2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .lead { color:var(--text2); font-size:clamp(15px, 2vw, 18px); margin:0 auto; max-width:600px; text-wrap:pretty; }
+  .nombre { font-size:24px; line-height:1.15; font-weight:800; letter-spacing:-.02em; margin:2px 0 10px; }
+  .pasos { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:22px; }
+  .paso { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:18px; }
+  .paso b { display:grid; place-items:center; width:30px; height:30px; border-radius:50%; background:rgba(0,200,224,.12); color:var(--neon); font-size:14px; margin-bottom:10px; }
+  .paso strong { display:block; font-size:15px; margin-bottom:2px; }
+  .paso span { color:var(--text2); font-size:13.5px; }
+  .rol { display:inline-block; margin:0 0 18px; padding:6px 12px; border-radius:999px; border:1px solid var(--border2); background:rgba(0,200,224,.08); color:var(--neon); font-size:12.5px; font-weight:700; line-height:1.3; }
+  .meta { list-style:none; padding:0; margin:0 0 18px; display:grid; gap:10px; }
+  .meta li { display:flex; gap:10px; align-items:center; color:var(--text2); font-weight:600; font-size:14px; }
+  .meta svg { width:18px; height:18px; flex:0 0 auto; stroke:var(--neon); fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .desc { color:var(--text2); font-size:14px; margin:0; }
+  .pick { margin-top:20px; padding:14px; border-radius:14px; border:1px solid var(--border2); background:rgba(0,200,224,.07); font-weight:700; font-size:14px; }
+  .pick span { display:block; color:var(--neon); font-size:11px; letter-spacing:.14em; text-transform:uppercase; margin-bottom:2px; }
+
+  /* Paso 1: calendario + horas */
+  .stage { padding:30px 26px; min-width:0; }
+  .stage h2 { font-size:19px; font-weight:800; margin:0 0 18px; letter-spacing:-.01em; }
+  .picker { display:grid; grid-template-columns:minmax(0,1fr) 210px; gap:26px; align-items:start; }
+  .calhead { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+  .calhead b { font-size:16px; }
+  .nav { display:flex; gap:6px; }
+  .nav button { width:36px; height:36px; border-radius:50%; border:1px solid var(--border2); background:transparent; cursor:pointer; color:var(--neon); font-size:18px; line-height:1; }
+  .nav button:disabled { opacity:.25; cursor:default; }
+  .nav button:not(:disabled):hover { background:rgba(0,200,224,.12); }
+  .grid { display:grid; grid-template-columns:repeat(7,1fr); gap:6px; }
+  .dow { text-align:center; font-size:11px; font-weight:700; letter-spacing:.08em; color:var(--text2); text-transform:uppercase; padding:6px 0; }
+  .d { aspect-ratio:1; border-radius:50%; border:0; background:transparent; color:#55556a; font-weight:600; font-size:15px; display:grid; place-items:center; position:relative; }
+  .d.free { color:var(--neon); background:rgba(0,200,224,.11); cursor:pointer; font-weight:800; transition:transform .12s, background .12s; }
+  .d.free:hover { background:rgba(0,200,224,.24); transform:scale(1.06); }
+  .d.on, .d.on:hover { background:linear-gradient(135deg, var(--neon), var(--neon2)); color:var(--ink); box-shadow:0 0 22px var(--glow); }
+  .d.hoy::after { content:""; position:absolute; bottom:6px; width:4px; height:4px; border-radius:50%; background:currentColor; }
+  .tz { margin-top:16px; font-size:12.5px; color:var(--text2); display:flex; gap:8px; align-items:center; }
+  .tz svg { width:15px; height:15px; stroke:var(--text2); fill:none; stroke-width:2; }
+  .times h3 { font-size:14px; font-weight:700; margin:6px 0 12px; min-height:21px; }
+  .tlist { display:grid; gap:8px; max-height:372px; overflow-y:auto; padding-right:4px; scrollbar-width:thin; scrollbar-color:var(--border2) transparent; }
+  .t { padding:13px 10px; border-radius:12px; border:1px solid var(--border2); background:transparent; color:var(--neon); font-weight:800; cursor:pointer; transition:background .12s, transform .12s; }
+  .t:hover { background:rgba(0,200,224,.12); transform:translateY(-1px); }
+  .empty { color:var(--text2); font-size:14px; margin:0; }
+  .estado { color:var(--text2); font-size:14px; margin:14px 0 0; }
+  .estado.warn { color:var(--danger); }
+
+  /* Paso 2: datos */
+  .back { background:transparent; border:1px solid var(--border2); color:var(--neon); border-radius:999px; padding:7px 14px; cursor:pointer; font-weight:700; font-size:13px; margin-bottom:16px; }
+  .back:hover { background:rgba(0,200,224,.12); }
+  form { max-width:430px; }
+  label { display:block; font-size:13px; font-weight:700; margin:14px 0 6px; }
+  input { width:100%; padding:14px; border-radius:12px; border:1px solid var(--border2); background:var(--surface2); font-size:16px; }
+  input::placeholder { color:#5c5c72; }
+  input:focus { outline:2px solid var(--neon); outline-offset:1px; }
+  .hint { color:var(--text2); font-size:12.5px; margin:6px 0 0; }
+  .cta { width:100%; margin-top:22px; padding:16px; border:0; border-radius:14px; cursor:pointer; font-weight:900; font-size:16px; color:var(--ink); background:linear-gradient(135deg, var(--neon), var(--neon2)); box-shadow:0 10px 34px var(--glow); transition:transform .12s, filter .12s; }
+  .cta:hover:not(:disabled) { transform:translateY(-1px); filter:brightness(1.08); }
+  .cta:disabled { opacity:.5; cursor:wait; }
+  .err { color:var(--danger); font-size:14px; margin:12px 0 0; }
+
+  /* Confirmación */
+  .done { text-align:center; padding:26px 6px; }
+  .check { width:68px; height:68px; border-radius:50%; margin:0 auto 16px; display:grid; place-items:center; background:linear-gradient(135deg, var(--neon), var(--neon2)); box-shadow:0 0 44px var(--glow); }
+  .check svg { width:34px; height:34px; stroke:var(--ink); fill:none; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
+  .done h2 { font-size:24px; margin:0 0 6px; }
+  .done p { color:var(--text2); margin:0 auto 6px; max-width:420px; }
+  .when { color:var(--text) !important; font-weight:800; font-size:17px; margin-top:14px !important; }
+  .done a { color:var(--neon); word-break:break-all; font-weight:700; }
+  .paso-wa { color:var(--text) !important; font-weight:700; margin-top:20px !important; }
+  .wa { display:inline-flex; align-items:center; gap:10px; margin-top:10px; padding:15px 24px; border-radius:14px; background:#25D366; color:#04220f !important; font-weight:900; font-size:16px; text-decoration:none; box-shadow:0 10px 30px rgba(37,211,102,.25); word-break:normal !important; }
+  .wa:hover { filter:brightness(1.07); }
+  .wa svg { width:22px; height:22px; fill:#04220f; }
+  .ghost { display:inline-block; margin-top:14px; padding:12px 18px; border-radius:12px; border:1px solid var(--border2); text-decoration:none; }
+  .ghost:hover { background:rgba(0,200,224,.12); }
+  footer { text-align:center; color:#4d4d60; font-size:12px; margin-top:22px; }
+
+  @media (max-width:900px) {
+    .wrap { padding:18px 12px 40px; }
+    .shell { grid-template-columns:1fr; }
+    .info { border-right:0; border-bottom:1px solid var(--border); padding:24px 20px; }
+    .avatar.foto { width:112px; border-radius:50%; border:2px solid var(--neon); margin-bottom:14px; }
+    .pasos { grid-template-columns:1fr; }
+    .hero { margin-bottom:22px; }
+    .stage { padding:24px 20px; }
+    .picker { grid-template-columns:1fr; gap:22px; }
+    .tlist { grid-template-columns:repeat(3,1fr); max-height:none; }
+    .t { white-space:nowrap; font-size:13.5px; padding:13px 2px; }
+  }
+  @media (max-width:380px) { .tlist { grid-template-columns:repeat(2,1fr); } .d { font-size:14px; } }
+  @media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="brand">Creando Sueños Studio</div>
+    <h1 id="titulo"></h1>
+    <p class="lead" id="lead"></p>
+  </header>
+  <div class="shell">
+    <aside class="info">
+      <div class="avatar" id="avatar">C</div>
+      <p class="hola" id="hola"></p>
+      <p class="nombre" id="nombre2"></p>
+      <p class="rol" id="rol"></p>
+      <ul class="meta">
+        <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="dur"></span></li>
+        <li><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>Google Meet</li>
+      </ul>
+      <p class="desc" id="desc"></p>
+      <div class="pick hide" id="pick"><span>Tu horario</span><div id="pickTxt"></div></div>
+    </aside>
+
+    <section class="stage">
+      <!-- Paso 1 -->
+      <div id="paso1">
+        <h2>Elige el día y la hora</h2>
+        <div class="picker">
+          <div>
+            <div class="calhead">
+              <b id="mes"></b>
+              <div class="nav"><button type="button" id="prev" aria-label="Mes anterior">‹</button><button type="button" id="next" aria-label="Mes siguiente">›</button></div>
+            </div>
+            <div class="grid" id="grid"></div>
+            <div class="tz"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.500 0 18M12 3c-3 3.500-3 14.500 0 18"/></svg><span id="tz"></span></div>
+          </div>
+          <div class="times">
+            <h3 id="diaTxt"></h3>
+            <div class="tlist" id="tlist"></div>
+            <p class="empty" id="empty">Selecciona un día resaltado para ver las horas disponibles.</p>
+          </div>
+        </div>
+        <p class="estado" id="estado">Cargando horarios disponibles…</p>
+      </div>
+
+      <!-- Paso 2 -->
+      <div id="paso2" class="hide">
+        <button class="back" type="button" id="volver">‹ Cambiar horario</button>
+        <h2>Tus datos</h2>
+        <form id="form" novalidate>
+          <label for="nombre">Nombre</label>
+          <input id="nombre" required maxlength="80" autocomplete="name" placeholder="Tu nombre completo">
+          <label for="artista">Nombre artístico</label>
+          <input id="artista" required maxlength="80" placeholder="Como te conocen como artista">
+          <label for="correo">Correo electrónico</label>
+          <input id="correo" type="email" required maxlength="120" autocomplete="email" inputmode="email" placeholder="tucorreo@ejemplo.com">
+          <p class="hint">A este correo te llega la confirmación con el enlace de la reunión.</p>
+          <button class="cta" id="enviar" type="submit">Confirmar mi sesión</button>
+          <p class="err hide" id="error"></p>
+        </form>
+      </div>
+
+      <!-- Confirmación -->
+      <div id="paso3" class="done hide">
+        <div class="check"><svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></div>
+        <h2>¡Tu sesión quedó agendada!</h2>
+        <p class="when" id="okFecha"></p>
+        <p>Te enviamos un correo de confirmación con el enlace de la reunión a <b id="okCorreo"></b>, y 30 minutos antes te llega un recordatorio. Si no lo ves, revisa spam o promociones.</p>
+        <p id="okMeet" class="hide">Enlace de la reunión: <a id="okMeetLink" target="_blank" rel="noopener"></a></p>
+        <p class="paso-wa">Último paso: confírmanos tu sesión por WhatsApp.</p>
+        <a class="wa" id="okWa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm5.300 14.100c-.200.600-1.300 1.200-1.800 1.200-.500.100-1 .200-3.300-.700-2.800-1.100-4.500-3.900-4.700-4.100-.100-.200-1.100-1.500-1.100-2.800s.700-2 1-2.300c.200-.200.500-.300.700-.300h.500c.200 0 .400 0 .600.500l.900 2.100c.100.200.100.400 0 .500l-.400.600-.300.400c-.100.100-.300.300-.100.600.200.300.800 1.300 1.700 2.100 1.200 1 2.100 1.400 2.400 1.500.300.100.500.100.600-.100l.800-1c.200-.300.400-.200.600-.100l2 .900c.300.100.500.200.500.300.100.100.100.600-.100 1.200z"/></svg>Confirmar por WhatsApp</a>
+        <div><a class="ghost" id="okCal" target="_blank" rel="noopener">Añadir a mi calendario</a></div>
+      </div>
+    </section>
+  </div>
+  <div class="pasos">
+    <div class="paso"><b>1</b><strong>Elige tu horario</strong><span>Escoge el día y la hora que mejor te quede.</span></div>
+    <div class="paso"><b>2</b><strong>Recibe tu confirmación</strong><span>Te llega un correo con el enlace de Google Meet.</span></div>
+    <div class="paso"><b>3</b><strong>Conéctate a la sesión</strong><span>30 minutos antes te enviamos un recordatorio.</span></div>
+  </div>
+  <footer>© Creando Sueños Studio</footer>
+</div>
+
+<script>
+/* ====== CONFIGURACIÓN: cambia aquí lo que necesites ====== */
+const CONFIG = {
+  foto: "",   // nombre del archivo de la foto de Catalina (ej. "catalina.jpg"); vacío = inicial
+  tituloPagina: "Agenda tu sesión de onboarding con <em>Catalina</em>",
+  subtitulo: "Una sesión de 30 minutos con la líder de comunidad de Ruta 500, para darte la bienvenida y dejarte listo para empezar.",
+  saludo: "Tu sesión es con",
+  nombre: "Catalina",
+  titulo: "Sesión de onboarding con Catalina",
+  rol: "Líder de comunidad de Ruta 500",
+  descripcion: "Tú y Catalina, por videollamada. Elige el día y la hora que mejor te quede.",
+  duracionMin: 30,
+  // Horario de atención en hora de Colombia. 0 = domingo … 6 = sábado.
+  // Cada día lleva uno o varios bloques [inicio, fin].
+  horario: {
+    1: [["09:00", "18:00"]],
+    2: [["09:00", "18:00"]],
+    3: [["09:00", "18:00"]],
+    4: [["09:00", "18:00"]],
+    5: [["09:00", "18:00"]]
+  },
+  // Festivos de Colombia: esos días no se ofrecen cupos (AAAA-MM-DD).
+  diasBloqueados: ["2026-12-25", "2027-01-01", "2027-01-11", "2027-03-22", "2027-03-25", "2027-03-26", "2027-05-10", "2027-05-31", "2027-06-07", "2027-07-05", "2027-07-20", "2027-08-16", "2027-10-18", "2027-11-01", "2027-11-15", "2027-12-08"],
+  anticipacionHoras: 4,   // no se puede reservar con menos de estas horas
+  diasAdelante: 30,       // hasta cuántos días hacia adelante se puede reservar
+  whatsapp: "573003930976",   // número que recibe el mensaje de confirmación (con indicativo, sin +)
+  hookDisponibilidad: "https://hook.us2.make.com/38bfeox2iobd8cxsit48mtaydozp9kr0",
+  hookReservar: "https://hook.us2.make.com/b13onphqej48oq8j1f7f5cb5mawx9tu3"
+};
+/* ========================================================= */
+
+const COL = 5 * 3600e3; // Colombia = UTC-5 todo el año
+const $ = id => document.getElementById(id);
+const fmtHora = new Intl.DateTimeFormat("es", { hour: "numeric", minute: "2-digit", hour12: true });
+const fmtDiaLargo = new Intl.DateTimeFormat("es", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
+const fmtDiaLocal = new Intl.DateTimeFormat("es", { weekday: "long", day: "numeric", month: "long" });
+const fmtMes = new Intl.DateTimeFormat("es", { month: "long", year: "numeric", timeZone: "UTC" });
+const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
+const clave = d => d.toISOString().slice(0, 10);
+
+let busy = [], dias = new Map(), hoyKey = "", vista = null, minMes = null, maxMes = null, selKey = null, sel = null;
+
+$("hola").textContent = CONFIG.saludo;
+$("rol").textContent = CONFIG.rol;
+if (CONFIG.foto) { const im = new Image(); im.alt = CONFIG.nombre; im.onload = () => { $("avatar").textContent = ""; $("avatar").classList.add("foto"); $("avatar").appendChild(im); }; im.src = CONFIG.foto; }
+$("titulo").innerHTML = CONFIG.tituloPagina;
+$("lead").textContent = CONFIG.subtitulo;
+$("nombre2").textContent = CONFIG.nombre;
+$("desc").textContent = CONFIG.descripcion;
+$("dur").textContent = CONFIG.duracionMin + " minutos";
+$("tz").textContent = "Horas en tu zona horaria (" + Intl.DateTimeFormat().resolvedOptions().timeZone.replace(/_/g, " ") + ")";
+
+function construirDias(ahora) {
+  const out = new Map();
+  const min = ahora + CONFIG.anticipacionHoras * 3600e3;
+  const hoyCol = new Date(ahora - COL); // sus campos UTC son la fecha en Colombia
+  for (let i = 0; i <= CONFIG.diasAdelante; i++) {
+    const d = new Date(Date.UTC(hoyCol.getUTCFullYear(), hoyCol.getUTCMonth(), hoyCol.getUTCDate() + i));
+    const bloques = CONFIG.horario[d.getUTCDay()];
+    if (!bloques || (CONFIG.diasBloqueados || []).includes(clave(d))) continue;
+    const slots = [];
+    for (const h of bloques) {
+      const [h1, m1] = h[0].split(":").map(Number), [h2, m2] = h[1].split(":").map(Number);
+      const fin = d.getTime() + (h2 * 60 + m2) * 60e3 + COL;
+      for (let t = d.getTime() + (h1 * 60 + m1) * 60e3 + COL; t + CONFIG.duracionMin * 60e3 <= fin; t += CONFIG.duracionMin * 60e3) {
+        const e = t + CONFIG.duracionMin * 60e3;
+        if (t < min) continue;
+        if (busy.some(b => t < b[1] && e > b[0])) continue;
+        slots.push(t);
+      }
+    }
+    if (slots.length) out.set(clave(d), { fecha: d, slots });
+  }
+  return out;
+}
+
+function pintarCalendario() {
+  const y = vista.getUTCFullYear(), m = vista.getUTCMonth();
+  $("mes").textContent = cap(fmtMes.format(vista));
+  $("prev").disabled = vista <= minMes;
+  $("next").disabled = vista >= maxMes;
+  const g = $("grid");
+  g.innerHTML = "";
+  ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"].forEach(x => { const s = document.createElement("div"); s.className = "dow"; s.textContent = x; g.appendChild(s); });
+  const offset = (new Date(Date.UTC(y, m, 1)).getUTCDay() + 6) % 7;
+  for (let i = 0; i < offset; i++) g.appendChild(document.createElement("div"));
+  const total = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+  for (let n = 1; n <= total; n++) {
+    const k = clave(new Date(Date.UTC(y, m, n)));
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = n; b.className = "d";
+    if (k === hoyKey) b.classList.add("hoy");
+    if (dias.has(k)) { b.classList.add("free"); b.onclick = () => elegirDia(k); } else b.disabled = true;
+    if (k === selKey) b.classList.add("on");
+    g.appendChild(b);
+  }
+}
+
+function elegirDia(k) {
+  selKey = k; sel = null;
+  pintarCalendario();
+  const d = dias.get(k);
+  $("diaTxt").textContent = cap(fmtDiaLargo.format(d.fecha));
+  $("empty").classList.add("hide");
+  const l = $("tlist");
+  l.innerHTML = "";
+  d.slots.forEach(t => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "t"; b.textContent = fmtHora.format(new Date(t));
+    b.onclick = () => elegirHora(t);
+    l.appendChild(b);
+  });
+  if (window.matchMedia("(max-width:900px)").matches) $("diaTxt").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function textoSel() {
+  const a = new Date(sel), b = new Date(sel + CONFIG.duracionMin * 60e3);
+  return cap(fmtDiaLocal.format(a)) + " · " + fmtHora.format(a) + " – " + fmtHora.format(b);
+}
+
+function elegirHora(t) {
+  sel = t;
+  $("pickTxt").textContent = textoSel();
+  $("pick").classList.remove("hide");
+  $("paso1").classList.add("hide"); $("paso2").classList.remove("hide");
+  $("error").classList.add("hide");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  $("nombre").focus({ preventScroll: true });
+}
+
+function volver(msg) {
+  sel = null;
+  $("pick").classList.add("hide");
+  $("paso2").classList.add("hide"); $("paso1").classList.remove("hide");
+  if (msg) { $("estado").textContent = msg; $("estado").className = "estado warn"; }
+}
+$("volver").onclick = () => volver();
+$("prev").onclick = () => { vista = new Date(Date.UTC(vista.getUTCFullYear(), vista.getUTCMonth() - 1, 1)); pintarCalendario(); };
+$("next").onclick = () => { vista = new Date(Date.UTC(vista.getUTCFullYear(), vista.getUTCMonth() + 1, 1)); pintarCalendario(); };
+
+async function cargar() {
+  const est = $("estado");
+  est.className = "estado"; est.textContent = "Cargando horarios disponibles…";
+  const ahora = Date.now();
+  const hoyCol = new Date(ahora - COL);
+  hoyKey = clave(hoyCol);
+  minMes = new Date(Date.UTC(hoyCol.getUTCFullYear(), hoyCol.getUTCMonth(), 1));
+  const ult = new Date(Date.UTC(hoyCol.getUTCFullYear(), hoyCol.getUTCMonth(), hoyCol.getUTCDate() + CONFIG.diasAdelante));
+  maxMes = new Date(Date.UTC(ult.getUTCFullYear(), ult.getUTCMonth(), 1));
+  if (!vista) vista = minMes;
+  pintarCalendario();
+  try {
+    const u = new URL(CONFIG.hookDisponibilidad);
+    u.searchParams.set("from", new Date(ahora).toISOString());
+    u.searchParams.set("to", new Date(ahora + (CONFIG.diasAdelante + 2) * 86400e3).toISOString());
+    const j = await (await fetch(u)).json();
+    const s = j.starts ? j.starts.split(",") : [], e = j.ends ? j.ends.split(",") : [];
+    busy = s.map((x, i) => [Date.parse(x), Date.parse(e[i])]).filter(b => !isNaN(b[0]) && !isNaN(b[1]));
+    dias = construirDias(ahora);
+    selKey = null;
+    $("tlist").innerHTML = ""; $("diaTxt").textContent = ""; $("empty").classList.remove("hide");
+    if (dias.size) {
+      const primero = dias.values().next().value.fecha;
+      vista = new Date(Date.UTC(primero.getUTCFullYear(), primero.getUTCMonth(), 1));
+      est.textContent = "";
+    } else est.textContent = "Por ahora no hay horarios disponibles. Vuelve a intentar más tarde.";
+    pintarCalendario();
+  } catch (err) {
+    est.className = "estado warn";
+    est.textContent = "No pudimos cargar los horarios. Recarga la página para intentar de nuevo.";
+  }
+}
+
+$("form").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  if (!sel) return;
+  const btn = $("enviar"), error = $("error");
+  const nombre = $("nombre").value.trim(), artista = $("artista").value.trim(), correo = $("correo").value.trim();
+  error.classList.add("hide");
+  if (!nombre || !artista || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo)) {
+    error.textContent = !nombre || !artista ? "Completa tu nombre y tu nombre artístico." : "Escribe un correo electrónico válido.";
+    error.classList.remove("hide");
+    return;
+  }
+  btn.disabled = true; btn.textContent = "Agendando…";
+  const inicio = new Date(sel), fin = new Date(sel + CONFIG.duracionMin * 60e3);
+  try {
+    const r = await fetch(CONFIG.hookReservar, { method: "POST", body: new URLSearchParams({ start: inicio.toISOString(), end: fin.toISOString(), nombre, artista, correo,
+      fecha: cap(fmtDiaLocal.format(inicio)), hora: fmtHora.format(inicio) + " – " + fmtHora.format(fin) }) });
+    let j = null; try { j = JSON.parse(await r.text()); } catch (e) {}
+    if (j && j.ok) {
+      $("okFecha").textContent = textoSel();
+      $("okCorreo").textContent = correo;
+      if (j.meet) { $("okMeetLink").href = j.meet; $("okMeetLink").textContent = j.meet; $("okMeet").classList.remove("hide"); }
+      const z = d => d.toISOString().replace(/[-:]|\.\d{3}/g, "");
+      const c = new URL("https://calendar.google.com/calendar/render");
+      c.searchParams.set("action", "TEMPLATE");
+      c.searchParams.set("text", CONFIG.titulo);
+      c.searchParams.set("dates", z(inicio) + "/" + z(fin));
+      if (j.meet) c.searchParams.set("details", "Enlace de la reunión: " + j.meet);
+      $("okCal").href = c;
+      const horaCol = new Intl.DateTimeFormat("es", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: "America/Bogota" }).format(inicio);
+      const mismaHora = horaCol === fmtHora.format(inicio);
+      const msg = "Hola 👋 Acabo de agendar mi sesión de onboarding con Catalina para el " + fmtDiaLocal.format(inicio) + " a las " + fmtHora.format(inicio) +
+        (mismaHora ? " (hora Colombia)" : " (mi hora) · " + horaCol + " hora Colombia") + ".\n\nNombre: " + nombre + "\nNombre artístico: " + artista +
+        (j.meet ? "\n\nEnlace de la reunión (Google Meet): " + j.meet : "");
+      $("okWa").href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(msg);
+      $("paso2").classList.add("hide"); $("paso3").classList.remove("hide");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      await cargar();
+      volver("Ese horario acaba de ser tomado. Elige otro, por favor.");
+    }
+  } catch (err) {
+    error.textContent = "No pudimos agendar tu sesión. Revisa tu conexión e intenta de nuevo.";
+    error.classList.remove("hide");
+  }
+  btn.disabled = false; btn.textContent = "Confirmar mi sesión";
+});
+
+cargar();
+</script>
+</body>
+</html>
