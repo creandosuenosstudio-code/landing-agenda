@@ -1,535 +1,220 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Creando Sueños Studio</title>
-<meta name="theme-color" content="#05050A">
-<link rel="preconnect" href="https://player.vimeo.com">
-<link rel="preconnect" href="https://f.vimeocdn.com">
-<link rel="dns-prefetch" href="https://connect.facebook.net">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"></noscript>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sesión 1 a 1 con Juanpa · Creando Sueños Studio</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{
---neon:#00C8E0;
---neon2:#00B8FF;
---neon-glow:rgba(0,200,224,0.18);
---bg:#05050A;
---surface:#0D0D14;
---surface2:#141420;
---border:rgba(0,200,224,0.12);
---border2:rgba(0,200,224,0.25);
---text:#F5F5FF;
---text2:#9494AA;
---text3:#55556A
-}
-body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
-/* HERO */
-.hero{padding:5rem 2rem 3.5rem;text-align:center;max-width:820px;margin:0 auto}
-.hero h1{font-size:clamp(2.2rem,5vw,3.5rem);font-weight:900;line-height:1.08;margin-bottom:1.2rem;letter-spacing:-.02em}
-.hero h1 em{font-style:normal;color:var(--neon);text-shadow:0 0 32px rgba(0,200,224,.5)}
-.hero-sub{color:var(--text2);font-size:1.02rem;line-height:1.75;max-width:560px;margin:0 auto 2.2rem}
-.hero-cta{display:inline-block;background:transparent;color:var(--neon);border:1.5px solid var(--neon);padding:.9rem 2.4rem;border-radius:8px;font-size:1rem;font-weight:700;cursor:pointer;letter-spacing:.02em;transition:all .2s;box-shadow:0 0 18px rgba(0,200,224,.15)}
-.hero-cta:hover{background:rgba(0,200,224,.08);box-shadow:0 0 28px rgba(0,200,224,.3)}
-.hero-cta-secondary{display:inline-block;background:none;color:var(--text2);border:none;padding:.6rem 1rem;font-size:.88rem;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px;transition:color .2s}
-.hero-cta-secondary:hover{color:var(--neon)}
-/* VIDEO */
-.video-wrap{max-width:860px;margin:0 auto 0;padding:0 1.5rem}
-.video-container{position:relative;padding-bottom:75%;height:0;overflow:hidden;border-radius:12px;border:1px solid var(--border2);background:#000;box-shadow:0 0 40px rgba(0,200,224,.08)}
-.video-container iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
-/* STATS */
-.stats-row{display:flex;justify-content:center;max-width:580px;margin:3rem auto;border:1px solid var(--border2);border-radius:10px;overflow:hidden;background:var(--border)}
-.stat{background:var(--surface);padding:1.3rem 1.8rem;text-align:center;flex:1}
-.stat+.stat{border-left:1px solid var(--border2)}
-.stat-num{font-size:1.9rem;font-weight:900;color:var(--neon);text-shadow:0 0 20px rgba(0,200,224,.4)}
-.stat-label{color:var(--text2);font-size:.74rem;margin-top:.2rem;text-transform:uppercase;letter-spacing:.06em}.stat-sub{color:var(--text3);font-size:.7rem;margin-top:.15rem}
-/* DIVIDER */
-hr.div{border:none;border-top:1px solid var(--border);margin:0}
-/* SECTION */
-.section{padding:3rem 2rem;max-width:880px;margin:0 auto}
-.sec-label{color:var(--neon);font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.7rem}
-.section h2{font-size:1.7rem;font-weight:800;margin-bottom:.75rem;letter-spacing:-.01em}
-.section>p{color:var(--text2);line-height:1.75;margin-bottom:1.8rem}
-/* PILLARS */
-.pillars{display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem}
-.fit-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem}
-.fit-col{border-radius:12px;padding:1.4rem;border:1px solid var(--border)}
-.fit-no{background:rgba(255,80,80,.05);border-color:rgba(255,80,80,.25)}
-.fit-yes{background:rgba(0,200,224,.06);border-color:var(--border2)}
-.fit-col h3{font-size:.95rem;font-weight:700;margin-bottom:.8rem}
-.fit-col ul{padding-left:1.1rem;margin:0}
-.fit-col li{font-size:.85rem;color:var(--text2);line-height:1.6;margin-bottom:.5rem}
-.pillar{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.4rem;transition:border-color .2s}
-.pillar:hover{border-color:var(--border2)}
-.pillar-icon{font-size:1.4rem;margin-bottom:.6rem}
-.pillar h3{font-size:.93rem;font-weight:700;margin-bottom:.35rem}
-.pillar p{font-size:.82rem;color:var(--text2);line-height:1.65;margin:0}
-/* STEPS */
-.steps{display:flex;flex-direction:column;gap:.9rem;margin-top:1.3rem}
-.step{display:flex;gap:1.1rem;align-items:flex-start}
-.step-num{min-width:33px;height:33px;border:1.5px solid var(--neon);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.8rem;flex-shrink:0;color:var(--neon);text-shadow:0 0 10px rgba(0,200,224,.5)}
-.step h4{font-size:.9rem;font-weight:700;margin-bottom:.2rem}
-.step p{font-size:.82rem;color:var(--text2);line-height:1.65}
-/* TESTIMONIALS */
-.testis{display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem;margin-top:1.3rem}
-.testi{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.2rem}
-.testi-text{font-size:.84rem;color:var(--text2);line-height:1.72;margin-bottom:.7rem;font-style:italic}
-.testi-author{font-size:.76rem;font-weight:700;color:var(--neon)}
-/* TESTI VIDEOS */
-.testi-videos{display:flex;flex-direction:column;gap:2.5rem;margin-top:1.5rem}
-.tv-item{}
-.tv-label{font-size:.75rem;font-weight:700;color:var(--neon);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.7rem}
-.tv-container{position:relative;overflow:hidden;border-radius:12px;border:1px solid var(--border2);background:#000;box-shadow:0 0 30px rgba(0,200,224,.06)}
-.tv-container iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
-.tv-horizontal{padding-bottom:56.25%}
-.tv-trio{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;align-items:start}.tv-trio-item{}.tv-vertical{padding-bottom:177.78%}.tv-4-3{padding-bottom:75%}
-/* PRICING */
-.price-card{background:var(--surface);border:1.5px solid var(--border2);border-radius:14px;padding:1.8rem;max-width:460px;margin:1.3rem auto 0;text-align:center;box-shadow:0 0 40px rgba(0,200,224,.06)}
-.price-from{color:var(--text2);font-size:.82rem;margin-bottom:.25rem}
-.price-num{font-size:2.8rem;font-weight:900;color:var(--neon);text-shadow:0 0 24px rgba(0,200,224,.45)}
-.price-period{color:var(--text2);font-size:.82rem;margin-bottom:1.1rem}
-.price-list{list-style:none;text-align:left;margin-bottom:1.4rem}
-.price-list li{padding:.38rem 0;font-size:.84rem;color:var(--text2);display:flex;align-items:center;gap:.55rem;border-bottom:1px solid var(--border)}
-.price-list li:last-child{border:none}
-.price-list li::before{content:"✓";color:var(--neon);font-weight:700;flex-shrink:0}
-.price-cta{width:100%;background:transparent;color:var(--neon);border:1.5px solid var(--neon);padding:.85rem;border-radius:8px;font-size:.95rem;font-weight:700;cursor:pointer;transition:all .2s;letter-spacing:.02em}
-.price-cta:hover{background:rgba(0,200,224,.08);box-shadow:0 0 20px rgba(0,200,224,.2)}
-/* ===== BOOKING ===== */
-.booking-section{background:var(--surface);border-top:1px solid var(--border);padding:3.5rem 2rem}
-.booking-inner{max-width:940px;margin:0 auto}
-.booking-grid{display:grid;grid-template-columns:1fr 1.55fr;gap:2.5rem;margin-top:2rem}
-.binfo h3{font-size:1.05rem;font-weight:700;margin-bottom:.7rem}
-.binfo p{color:var(--text2);font-size:.85rem;line-height:1.72;margin-bottom:.9rem}
-.bdetail{display:flex;align-items:flex-start;gap:.6rem;font-size:.81rem;color:var(--text2);margin:.45rem 0;line-height:1.5}
-.bdetail strong{color:var(--text)}
-.price-box{background:rgba(0,200,224,.09);border:1.5px solid var(--border2);border-radius:10px;padding:.85rem 1rem;margin:1rem 0 1.1rem;font-size:.88rem;color:var(--text);font-weight:600;line-height:1.5;box-shadow:0 0 16px rgba(0,200,224,.08)}
-.price-box span{display:block}
-/* Calendar */
-.cw{background:var(--bg);border:1px solid var(--border2);border-radius:12px;padding:1.4rem;position:relative;overflow:visible}
-.cw-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.1rem}
-.cw-month{font-weight:700;font-size:.9rem;color:var(--text)}
-.cw-nav{background:none;border:1px solid var(--border2);color:var(--neon);width:30px;height:30px;border-radius:6px;cursor:pointer;font-size:.95rem;display:flex;align-items:center;justify-content:center;transition:all .15s}
-.cw-nav:hover{background:var(--neon-glow)}
-.cw-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
-.dl{text-align:center;font-size:.64rem;color:var(--text3);padding:.28rem 0;font-weight:600;text-transform:uppercase}
-.cd{text-align:center;padding:.48rem .2rem;border-radius:6px;font-size:.79rem;cursor:default;color:var(--text3)}
-.cd.avail{cursor:pointer;color:var(--text);transition:all .13s}
-.cd.avail:hover{background:var(--neon-glow);color:var(--neon)}
-.cd.sel{background:rgba(0,200,224,.15);color:var(--neon);font-weight:700;border:1px solid var(--neon);box-shadow:0 0 10px rgba(0,200,224,.2)}
-/* Slots */
-.slots-wrap{border-top:1px solid var(--border);padding-top:1.1rem;margin-top:1rem}
-.slots-title{font-size:.71rem;color:var(--neon);font-weight:700;margin-bottom:.6rem;text-transform:uppercase;letter-spacing:.07em}
-.slots-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.35rem}
-.slot{background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:.42rem .15rem;text-align:center;font-size:.75rem;cursor:pointer;transition:all .13s;color:var(--text2)}
-.slot:hover{border-color:var(--neon);color:var(--neon);box-shadow:0 0 8px rgba(0,200,224,.15)}
-.slot.sel{background:rgba(0,200,224,.12);border-color:var(--neon);color:var(--neon);font-weight:600;box-shadow:0 0 10px rgba(0,200,224,.2)}
-/* Form */
-.bform{margin-top:1.1rem;border-top:1px solid var(--border);padding-top:1.1rem;display:none;flex-direction:column;gap:.75rem}
-.bform.show{display:flex}
-.sel-summary{background:rgba(0,200,224,.07);border:1px solid var(--border2);border-radius:8px;padding:.7rem 1rem;font-size:.82rem;color:var(--neon);font-weight:600}
-.frow{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
-.field{display:flex;flex-direction:column;gap:.28rem}
-.field label{font-size:.68rem;color:var(--text2);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
-.field input,.field select,.field textarea{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:.62rem .88rem;color:var(--text);font-family:inherit;font-size:.83rem;outline:none;transition:border-color .15s;width:100%}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--neon);box-shadow:0 0 8px rgba(0,200,224,.12)}
-.field select option{background:#0D0D14}
-.sbtn{background:transparent;color:var(--neon);border:1.5px solid var(--neon);padding:.82rem;border-radius:8px;font-weight:700;font-size:.92rem;cursor:pointer;margin-top:.2rem;transition:all .2s;letter-spacing:.02em}
-.sbtn:hover{background:rgba(0,200,224,.08);box-shadow:0 0 18px rgba(0,200,224,.2)}
-.sbtn:disabled{opacity:.4;cursor:not-allowed}
-.consent-check{display:flex;align-items:flex-start;gap:.6rem;font-size:.76rem;color:var(--text2);line-height:1.5;cursor:pointer;margin-top:.2rem}
-.consent-check input[type=checkbox]{margin-top:.2rem;width:16px;height:16px;flex-shrink:0;accent-color:var(--neon);cursor:pointer}
-/* Success */
-.success-view{display:none;text-align:center;padding:1.8rem 1rem}
-.success-view.show{display:block}
-.success-icon{font-size:2.8rem;margin-bottom:.9rem}
-.success-view h3{font-size:1.15rem;font-weight:800;color:var(--neon);margin-bottom:.5rem;text-shadow:0 0 16px rgba(0,200,224,.4)}
-.success-view p{color:var(--text2);font-size:.85rem;line-height:1.72}
-.success-box{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:.9rem 1rem;margin-top:.9rem;font-size:.82rem;text-align:left}
-.success-box div{padding:.28rem 0;color:var(--text2);display:flex;gap:.5rem}
-.success-box div strong{color:var(--neon);min-width:75px;flex-shrink:0}
-/* Loading */
-.overlay{display:none;position:absolute;inset:0;background:rgba(5,5,10,.9);border-radius:12px;align-items:center;justify-content:center;flex-direction:column;gap:.7rem;z-index:20}
-.overlay.show{display:flex}
-.spinner{width:32px;height:32px;border:2px solid var(--border2);border-top-color:var(--neon);border-radius:50%;animation:spin .7s linear infinite;box-shadow:0 0 12px rgba(0,200,224,.2)}
-@keyframes spin{to{transform:rotate(360deg)}}
-.overlay-text{font-size:.82rem;color:var(--neon)}
-/* SERVICES */
-.services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem}
-.service-item{display:flex;align-items:center;gap:.8rem;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;font-size:.88rem;transition:border-color .2s}
-.service-item:hover{border-color:var(--border2)}
-.service-icon{font-size:1.2rem;flex-shrink:0}
-/* Phone selector */
-.phone-wrap{display:flex;gap:0;position:relative}
-.phone-dial{display:flex;align-items:center;gap:.35rem;background:var(--surface2);border:1px solid var(--border);border-right:none;border-radius:8px 0 0 8px;padding:.62rem .75rem;cursor:pointer;white-space:nowrap;font-size:.83rem;color:var(--text);user-select:none;transition:border-color .15s;flex-shrink:0}
-.phone-dial:hover{border-color:var(--neon)}
-.dial-arrow{font-size:.6rem;color:var(--text2);margin-left:.1rem}
-.phone-wrap input#fPhone{border-radius:0 8px 8px 0!important;flex:1}
-.dial-dropdown{display:none;position:absolute;z-index:9999;top:calc(100% + 4px);left:0;background:var(--surface);border:1px solid var(--border2);border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,.7);width:260px;overflow:hidden}
-.dial-dropdown.open{display:block}
-.dial-search{width:100%;background:var(--surface2);border:none;border-bottom:1px solid var(--border);padding:.6rem .9rem;color:var(--text);font-size:.82rem;outline:none;font-family:inherit}
-.dial-search::placeholder{color:var(--text3)}
-.dial-list{max-height:220px;overflow-y:auto}
-.dial-option{display:flex;align-items:center;gap:.6rem;padding:.52rem .9rem;cursor:pointer;font-size:.82rem;color:var(--text);transition:background .1s}
-.dial-option:hover{background:rgba(0,200,224,.08)}
-.dial-option .dc{color:var(--text2);margin-left:auto;font-size:.78rem}
-/* Footer */
-footer{text-align:center;padding:2rem;border-top:1px solid var(--border);color:var(--text3);font-size:.77rem;line-height:1.9}
-footer a{color:var(--neon);text-decoration:none}
-@media(max-width:680px){
-.pillars,.testis,.booking-grid,.frow,.fit-grid{grid-template-columns:1fr}
-.stats-row{flex-direction:column}
-.stat+.stat{border-left:none;border-top:1px solid var(--border2)}
-.slots-grid{grid-template-columns:repeat(3,1fr)}
-.hero{padding:3.5rem 1.5rem 2.5rem}
-}
+  :root { --bg:#07090d; --card:#10151c; --line:#1f2832; --text:#eef3f6; --muted:#8a99a6; --accent:#3df5c8; --accent-ink:#04231c; --danger:#ff7a7a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:radial-gradient(900px 500px at 50% -10%, #0f2a2a 0%, var(--bg) 60%); color:var(--text); font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; line-height:1.45; min-height:100vh; }
+  main { max-width:560px; margin:0 auto; padding:32px 18px 60px; }
+  .brand { color:var(--accent); font-size:12px; letter-spacing:.18em; text-transform:uppercase; font-weight:700; }
+  h1 { font-size:28px; margin:8px 0 6px; line-height:1.15; }
+  .sub { color:var(--muted); margin:0 0 22px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; margin-bottom:14px; }
+  h2 { font-size:14px; margin:0 0 12px; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:.08em; }
+  .days { display:flex; gap:8px; overflow-x:auto; padding-bottom:6px; scrollbar-width:thin; }
+  .day { flex:0 0 auto; min-width:68px; padding:10px 8px; border-radius:12px; border:1px solid var(--line); background:transparent; color:var(--text); cursor:pointer; text-align:center; font:inherit; }
+  .day small { display:block; color:var(--muted); font-size:11px; text-transform:uppercase; }
+  .day b { display:block; font-size:20px; }
+  .slots { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .slot { padding:12px 6px; border-radius:10px; border:1px solid var(--line); background:transparent; color:var(--text); cursor:pointer; font:inherit; font-weight:600; }
+  .day:hover, .slot:hover { border-color:var(--accent); }
+  .day.on, .slot.on { background:var(--accent); border-color:var(--accent); color:var(--accent-ink); }
+  .day.on small { color:var(--accent-ink); }
+  label { display:block; font-size:13px; color:var(--muted); margin:10px 0 6px; }
+  input { width:100%; padding:13px 12px; border-radius:10px; border:1px solid var(--line); background:#0a0e13; color:var(--text); font:inherit; font-size:16px; }
+  input:focus { outline:2px solid var(--accent); outline-offset:1px; }
+  .btn { width:100%; margin-top:16px; padding:15px; border:0; border-radius:12px; background:var(--accent); color:var(--accent-ink); font:inherit; font-weight:800; font-size:16px; cursor:pointer; }
+  .btn:disabled { opacity:.45; cursor:not-allowed; }
+  .note { color:var(--muted); font-size:13px; margin:8px 0 0; }
+  .err { color:var(--danger); font-size:14px; margin:10px 0 0; }
+  .hide { display:none; }
+  .ok h1 { color:var(--accent); }
+  .ok a { color:var(--accent); word-break:break-all; }
+  .linkbtn { display:inline-block; margin-top:14px; padding:12px 16px; border-radius:10px; border:1px solid var(--accent); text-decoration:none; font-weight:700; }
 </style>
-<!-- Meta Pixel -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1003567662262072');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1003567662262072&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel -->
 </head>
 <body>
+<main>
+  <div id="flow">
+    <div class="brand">Creando Sueños Studio</div>
+    <h1 id="titulo"></h1>
+    <p class="sub" id="subtitulo"></p>
 
-<!-- HERO (versión mínima: llegan filtrados por el bot de WhatsApp) -->
-<div class="hero" style="padding-bottom:.8rem">
-  <h1>¿Grabas Música Cristiana, pero nadie la escucha?<br><em>Conoce cómo monetizar tus canciones con Ruta 500 🚀💰</em></h1>
-  <p class="hero-sub" style="margin-top:1rem">Reserva tu lugar en la <strong style="color:var(--text)">presentación en vivo del programa Ruta 500</strong> · por Google Meet · grupal</p>
-  <div style="max-width:520px;margin:1.1rem auto 0;text-align:left;background:rgba(0,200,224,.06);border:1px solid var(--border2);border-radius:12px;padding:.9rem 1rem;font-size:.9rem;line-height:1.5;color:var(--text)">
-    <div style="font-weight:700;margin-bottom:.4rem">En esta sesión vas a ver:</div>
-    <div>✅ Cómo funciona la comunidad Ruta 500 por dentro</div>
-    <div>✅ Qué incluye el programa y la ruta "De cero a tus primeros $500"</div>
-    <div>✅ Casos reales de artistas que ya están dentro</div>
-    <div style="margin-top:.5rem;color:var(--text2);font-size:.82rem">Es una presentación del programa, no una clase ni una llamada individual. En vivo te revelaremos el precio con una oferta exclusiva para unirte de forma mensual o anual.</div>
+    <div class="card">
+      <h2>1. Elige el día</h2>
+      <div class="days" id="days"></div>
+      <p class="note" id="estado">Cargando horarios disponibles…</p>
+    </div>
+
+    <div class="card hide" id="cardSlots">
+      <h2>2. Elige la hora</h2>
+      <div class="slots" id="slots"></div>
+      <p class="note" id="tz"></p>
+    </div>
+
+    <form class="card hide" id="cardForm">
+      <h2>3. Tus datos</h2>
+      <label for="nombre">Nombre</label>
+      <input id="nombre" required maxlength="80" autocomplete="name">
+      <label for="artista">Nombre artístico</label>
+      <input id="artista" required maxlength="80">
+      <button class="btn" id="enviar" type="submit">Confirmar mi sesión</button>
+      <p class="err hide" id="error"></p>
+    </form>
   </div>
-  <p style="margin-top:1rem;color:var(--text2);font-size:.9rem">👇 Elige tu día y horario</p>
-</div>
 
-<!-- BOOKING -->
-<div class="booking-section" id="booking" style="padding-top:1rem">
-  <div class="booking-inner">
-    <div class="booking-grid" style="display:block;max-width:560px;margin:0 auto">
-      <div>
-        <div class="cw" id="calWidget">
-          <div id="calView">
-            <div class="cw-header">
-              <button class="cw-nav" onclick="changeMonth(-1)">‹</button>
-              <div class="cw-month" id="cwMonth"></div>
-              <button class="cw-nav" onclick="changeMonth(1)">›</button>
-            </div>
-            <div class="cw-grid" id="cwGrid"></div>
-            <div class="slots-wrap" id="slotsWrap" style="display:none">
-              <div class="slots-title" id="slotsTitle"></div>
-              <div class="slots-grid" id="slotsGrid"></div>
-            </div>
-            <div class="bform" id="bForm">
-              <div class="sel-summary" id="selSummary"></div>
-              <div class="frow">
-                <div class="field"><label>Nombre completo *</label><input type="text" id="fName" placeholder="María González"></div>
-              </div>
-              <label class="consent-check">
-                <input type="checkbox" id="fQualified" onchange="toggleSubmitBtn()">
-                <span>Soy cantante o artista cristiano y entiendo que Ruta 500 es una comunidad con membresía paga, que se presenta en esta sesión. *</span>
-              </label>
-              <p style="font-size:.78rem;color:var(--neon);background:rgba(0,200,224,.08);border:1px solid var(--border2);border-radius:8px;padding:.6rem .8rem;line-height:1.5;margin-bottom:.2rem">⚠️ Te llevaremos a WhatsApp con un mensaje listo. <strong>Envíalo para confirmar tu lugar.</strong></p>
-              <button class="sbtn" id="submitBtn" onclick="submitBooking()" disabled>Reservar mi lugar y confirmar por WhatsApp →</button>
-              <p id="submitHint" style="font-size:.74rem;color:var(--text2);text-align:center;margin-top:.45rem">Marca la casilla para continuar</p>
-            </div>
-          </div>
-        </div>
-      </div>
+  <div class="ok hide" id="ok">
+    <div class="brand">Creando Sueños Studio</div>
+    <h1>¡Tu sesión quedó agendada!</h1>
+    <div class="card">
+      <p id="okFecha" style="font-size:18px;font-weight:700;margin:0 0 8px"></p>
+      <p id="okMeet" class="hide" style="margin:0">Enlace de la reunión (guárdalo):<br><a id="okMeetLink" target="_blank" rel="noopener"></a></p>
+      <a class="linkbtn" id="okCal" target="_blank" rel="noopener">Añadir a mi calendario</a>
     </div>
   </div>
-</div>
-
-<footer>
-  © 2025 Creando Sueños Studio · Cali, Colombia<br>
-  Música cristiana para Latinoamérica y el mundo
-</footer>
+</main>
 
 <script>
-// Ajusta el contenedor de cualquier video de Vimeo a su proporción real (evita adivinar el aspect ratio a mano)
-function fitVimeoContainer(iframe, attempt) {
-  attempt = attempt || 0;
-  try {
-    if(typeof Vimeo === 'undefined') { if(attempt < 10) setTimeout(() => fitVimeoContainer(iframe, attempt+1), 300); return; }
-    const player = iframe._vimeoPlayer || (iframe._vimeoPlayer = new Vimeo.Player(iframe));
-    player.ready().then(() => {
-      return Promise.all([player.getVideoWidth(), player.getVideoHeight()]);
-    }).then(([w, h]) => {
-      if(w && h) {
-        const container = iframe.closest('.video-container') || iframe.closest('.tv-container');
-        if(container) container.style.paddingBottom = (h / w * 100) + '%';
-      } else if(attempt < 6) {
-        setTimeout(() => fitVimeoContainer(iframe, attempt+1), 400);
-      }
-    }).catch(() => {
-      if(attempt < 6) setTimeout(() => fitVimeoContainer(iframe, attempt+1), 400);
-    });
-    return player;
-  } catch(e) {}
-}
+/* ====== CONFIGURACIÓN: cambia aquí lo que necesites ====== */
+const CONFIG = {
+  titulo: "Sesión 1 a 1 con Juanpa",
+  subtitulo: "Elige el día y la hora que mejor te quede. La sesión dura 45 minutos y es por Google Meet.",
+  duracionMin: 45,
+  // Horario de atención en hora de Colombia. 0 = domingo … 6 = sábado.
+  horario: {
+    1: ["10:00", "17:00"],
+    2: ["10:00", "17:00"],
+    3: ["10:00", "17:00"],
+    4: ["10:00", "17:00"],
+    5: ["10:00", "17:00"]
+  },
+  anticipacionHoras: 4,   // no se puede reservar con menos de estas horas
+  diasAdelante: 30,       // hasta cuántos días hacia adelante se puede reservar
+  hookDisponibilidad: "https://hook.us2.make.com/wakt2wygjcfcdewvc9mkzzpy2iqex4vg",
+  hookReservar: "https://hook.us2.make.com/mtdq4duox2obm15gt8izak8kwmft9wt6"
+};
+/* ========================================================= */
 
-function initVimeoPlayer() {
-  const iframe = document.getElementById('vimeoPlayer');
-  if(iframe && iframe.src && iframe.src !== 'about:blank') {
-    const player = fitVimeoContainer(iframe);
-    if(player) player.ready().then(() => player.setPlaybackRate(1.2)).catch(()=>{});
-  }
-}
+const COL = 5 * 3600 * 1000; // Colombia = UTC-5 todo el año
+const $ = id => document.getElementById(id);
+const fmtHora = new Intl.DateTimeFormat("es", { hour: "numeric", minute: "2-digit" });
+const fmtDia = new Intl.DateTimeFormat("es", { weekday: "long", day: "numeric", month: "long" });
+let busy = [], dias = [], sel = null;
 
+$("titulo").textContent = CONFIG.titulo;
+$("subtitulo").textContent = CONFIG.subtitulo;
+$("tz").textContent = "Horas mostradas en tu zona horaria: " + Intl.DateTimeFormat().resolvedOptions().timeZone;
 
-let curDate = new Date();
-let selDate = null, selSlot = null;
-const MONTHS=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
-const DAYS=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
-const DAYS_FULL=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
-
-function scrollToBooking(){document.getElementById('booking').scrollIntoView({behavior:'smooth'});}
-
-// Medición del embudo (eventos personalizados del pixel, una vez por visita):
-// VerCalendario → ElegirDia → ElegirHorario → Schedule/Lead (al enviar el formulario)
-const _funnelSent = {};
-function trackFunnel(name){
-  if(_funnelSent[name]) return;
-  _funnelSent[name] = true;
-  try { if(typeof fbq !== 'undefined') fbq('trackCustom', name); } catch(e) {}
-}
-(function(){
-  const sec = document.getElementById('booking');
-  if(!sec || !('IntersectionObserver' in window)) return;
-  const io = new IntersectionObserver((entries)=>{
-    entries.forEach(en=>{ if(en.isIntersecting){ trackFunnel('VerCalendario'); io.disconnect(); } });
-  }, {threshold: 0.35});
-  io.observe(sec);
-})();
-
-const STUDIO_TZ = 'America/Bogota';
-const USER_TZ = Intl.DateTimeFormat().resolvedOptions().timeZone;
-
-
-function fmtTime(t){const[h,m]=t.split(':').map(Number);const ap=h>=12?'pm':'am';const h12=h>12?h-12:h===0?12:h;return`${h12}:${String(m).padStart(2,'0')}${ap}`;}
-
-function convertSlotToLocal(date, slot) {
-  const [h, m] = slot.split(':').map(Number);
-  const utcDate = new Date(`${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}T${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:00-05:00`);
-  return utcDate;
-}
-
-function fmtLocalTime(utcDate) {
-  return utcDate.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit', timeZone: USER_TZ, hour12:true});
-}
-
-function getUserTZLabel() {
-  try {
-    return new Intl.DateTimeFormat([], {timeZoneName:'short', timeZone: USER_TZ}).formatToParts(new Date()).find(p=>p.type==='timeZoneName')?.value || USER_TZ;
-  } catch(e) { return ''; }
-}
-
-const MIN_HOURS_AHEAD = 20 / 60; // 20 minutos de anticipación mínima
-
-function addSlotRange(slots, startH, startM, endH, endM) {
-  let h = startH, m = startM;
-  while (h < endH || (h === endH && m < endM)) {
-    slots.push(`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`);
-    m += 30;
-    if (m >= 60) { m = 0; h++; }
-  }
-}
-
-// Horarios fijos de la clase grupal (hora Colombia). Sin cupo límite — es un evento masivo.
-// Lunes, martes, jueves y viernes: 10am, 12pm, 3pm y 6pm · Miércoles: 10am, 12pm y 6pm · Sábado: 10am y 12pm · Domingo: sin clases
-// Fechas bloqueadas (sin clases), formato AAAA-MM-DD. Agrega aquí días que no puedas atender.
-const BLOCKED_DATES = ['2026-10-26', '2026-11-02', '2026-11-16', '2026-12-08'];
-// Horarios bloqueados solo en una fecha: { 'AAAA-MM-DD': ['HH:MM', ...] }
-const BLOCKED_SLOTS = { '2026-11-07': ['12:00'], '2026-11-20': ['19:00'] };
-function dateKey(date){
-  return date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0')+'-'+String(date.getDate()).padStart(2,'0');
-}
-function isBlockedDate(date){
-  return BLOCKED_DATES.includes(dateKey(date));
-}
-function getSlotsForDate(date) {
-  const all = getBaseSlotsForDate(date);
-  const blocked = BLOCKED_SLOTS[dateKey(date)] || [];
-  return all.filter(s => !blocked.includes(s));
-}
-function getBaseSlotsForDate(date) {
-  if(isBlockedDate(date)) return [];
-  const dow = date.getDay();
-  if(dow === 3) return ['10:00', '12:00', '18:00']; // Miércoles
-  if(dow >= 1 && dow <= 5) return ['10:00', '12:00', '15:00', '18:00']; // Lunes, martes, jueves y viernes
-  if(dow === 6) return ['10:00', '12:00']; // Sábado
-  return []; // Domingo: sin clases
-}
-
-function isSlotAvailable(date, slot) {
-  // El horario es en hora Colombia: se compara el instante real, no la hora local del visitante
-  const slotTime = convertSlotToLocal(date, slot);
-  const diffHours = (slotTime - new Date()) / (1000 * 60 * 60);
-  return diffHours >= MIN_HOURS_AHEAD;
-}
-
-function renderCalendar(){
-  const y=curDate.getFullYear(),m=curDate.getMonth();
-  document.getElementById('cwMonth').textContent=`${MONTHS[m]} ${y}`;
-  const grid=document.getElementById('cwGrid');
-  grid.innerHTML='';
-  DAYS.forEach(d=>{const el=document.createElement('div');el.className='dl';el.textContent=d;grid.appendChild(el);});
-  const first=new Date(y,m,1).getDay();
-  for(let i=0;i<first;i++){const el=document.createElement('div');el.className='cd';grid.appendChild(el);}
-  const dim=new Date(y,m+1,0).getDate();
-  const today=new Date();today.setHours(0,0,0,0);
-  // Se puede agendar hoy y los 2 días siguientes con clase (el domingo no hay clases, se salta)
-  const validDays = [];
-  let check = new Date(today);
-  // empezar desde hoy (no desde mañana)
-  while(validDays.length < 3) {
-    if(check.getDay() !== 0 && !isBlockedDate(check)) validDays.push(check.toDateString());
-    check.setDate(check.getDate() + 1);
-  }
-  for(let d=1;d<=dim;d++){
-    const date=new Date(y,m,d);
-    const el=document.createElement('div');
-    el.textContent=d;
-    const dow=date.getDay();
-    const isValid = validDays.includes(date.toDateString());
-    if(!isValid){el.className='cd past';}
-    else{el.className='cd avail';if(selDate&&date.toDateString()===selDate.toDateString())el.classList.add('sel');el.onclick=()=>selectDay(date);}
-    grid.appendChild(el);
-  }
-}
-
-function changeMonth(dir){
-  const newDate = new Date(curDate);
-  newDate.setMonth(newDate.getMonth()+dir);
-  const today = new Date();
-  // Solo permitir el mes actual y el siguiente (por si los 2 días hábiles cruzan mes)
-  const maxDate = new Date(today);
-  maxDate.setDate(maxDate.getDate() + 5);
-  if(newDate.getFullYear() < today.getFullYear() ||
-    (newDate.getFullYear() === today.getFullYear() && newDate.getMonth() < today.getMonth())) return;
-  if(newDate.getFullYear() > maxDate.getFullYear() ||
-    (newDate.getFullYear() === maxDate.getFullYear() && newDate.getMonth() > maxDate.getMonth())) return;
-  curDate = newDate;
-  renderCalendar();
-}
-
-function selectDay(date){
-  trackFunnel('ElegirDia');
-  selDate=date; selSlot=null;
-  document.getElementById('bForm').classList.remove('show');
-  renderCalendar();
-
-  const wrap=document.getElementById('slotsWrap');
-  const title=document.getElementById('slotsTitle');
-  const grid=document.getElementById('slotsGrid');
-  wrap.style.display='block';
-
-  title.textContent=`${DAYS_FULL[date.getDay()]} ${date.getDate()} de ${MONTHS[date.getMonth()].toLowerCase()} · Horarios en tu hora local`;
-
-  grid.innerHTML='';
-  const allSlots = getSlotsForDate(date);
-
-  allSlots.forEach(s=>{
-    const available = isSlotAvailable(date, s);
-    const utcDate = convertSlotToLocal(date, s);
-    const localLabel = fmtLocalTime(utcDate);
-    const el=document.createElement('div');
-
-    if(!available) {
-      el.className='slot taken';
-      el.textContent=localLabel;
-      el.style.opacity='.3';
-      el.style.cursor='not-allowed';
-      el.style.textDecoration='line-through';
-    } else {
-      el.className='slot';
-      el.textContent=localLabel;
-      el.onclick=()=>selectSlot(s, el, localLabel);
+function construirDias(ahora) {
+  const out = [];
+  const min = ahora + CONFIG.anticipacionHoras * 3600e3;
+  const hoyCol = new Date(ahora - COL); // campos UTC = fecha en Colombia
+  for (let i = 0; i <= CONFIG.diasAdelante; i++) {
+    const d = new Date(Date.UTC(hoyCol.getUTCFullYear(), hoyCol.getUTCMonth(), hoyCol.getUTCDate() + i));
+    const h = CONFIG.horario[d.getUTCDay()];
+    if (!h) continue;
+    const [h1, m1] = h[0].split(":").map(Number), [h2, m2] = h[1].split(":").map(Number);
+    const fin = d.getTime() + (h2 * 60 + m2) * 60e3 + COL;
+    const slots = [];
+    for (let t = d.getTime() + (h1 * 60 + m1) * 60e3 + COL; t + CONFIG.duracionMin * 60e3 <= fin; t += CONFIG.duracionMin * 60e3) {
+      const e = t + CONFIG.duracionMin * 60e3;
+      if (t < min) continue;
+      if (busy.some(b => t < b[1] && e > b[0])) continue;
+      slots.push(t);
     }
-    grid.appendChild(el);
+    if (slots.length) out.push({ fecha: d, slots });
+  }
+  return out;
+}
+
+function pintarDias() {
+  $("days").innerHTML = "";
+  dias.forEach((d, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "day";
+    const dia = new Intl.DateTimeFormat("es", { weekday: "short", timeZone: "UTC" }).format(d.fecha);
+    const mes = new Intl.DateTimeFormat("es", { month: "short", timeZone: "UTC" }).format(d.fecha);
+    b.innerHTML = "<small>" + dia + "</small><b>" + d.fecha.getUTCDate() + "</b><small>" + mes + "</small>";
+    b.onclick = () => elegirDia(i);
+    $("days").appendChild(b);
   });
+}
 
-  if(allSlots.every(s => !isSlotAvailable(date, s))) {
-    const msg = document.createElement('div');
-    msg.style.cssText='grid-column:1/-1;text-align:center;font-size:.75rem;color:var(--neon);padding:.5rem;margin-top:.3rem';
-    msg.textContent='No hay horarios disponibles para este día';
-    grid.appendChild(msg);
+function elegirDia(i) {
+  sel = null;
+  [...$("days").children].forEach((c, j) => c.classList.toggle("on", i === j));
+  $("slots").innerHTML = "";
+  dias[i].slots.forEach(t => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "slot"; b.textContent = fmtHora.format(new Date(t));
+    b.onclick = () => { sel = t; [...$("slots").children].forEach(c => c.classList.toggle("on", c === b)); $("cardForm").classList.remove("hide"); $("error").classList.add("hide"); };
+    $("slots").appendChild(b);
+  });
+  $("cardSlots").classList.remove("hide");
+  $("cardForm").classList.add("hide");
+}
+
+async function cargar() {
+  $("estado").textContent = "Cargando horarios disponibles…";
+  $("estado").classList.remove("hide");
+  try {
+    const ahora = Date.now();
+    const u = new URL(CONFIG.hookDisponibilidad);
+    u.searchParams.set("from", new Date(ahora).toISOString());
+    u.searchParams.set("to", new Date(ahora + (CONFIG.diasAdelante + 2) * 86400e3).toISOString());
+    const r = await fetch(u);
+    const j = await r.json();
+    const s = j.starts ? j.starts.split(",") : [], e = j.ends ? j.ends.split(",") : [];
+    busy = s.map((x, i) => [Date.parse(x), Date.parse(e[i])]).filter(b => !isNaN(b[0]) && !isNaN(b[1]));
+    dias = construirDias(ahora);
+    pintarDias();
+    $("cardSlots").classList.add("hide"); $("cardForm").classList.add("hide");
+    if (dias.length) $("estado").classList.add("hide");
+    else $("estado").textContent = "Por ahora no hay horarios disponibles. Vuelve a intentar más tarde.";
+  } catch (err) {
+    $("estado").textContent = "No pudimos cargar los horarios. Recarga la página para intentar de nuevo.";
   }
 }
 
-function selectSlot(slot, el, localLabel){
-  selSlot=slot;
-  document.querySelectorAll('.slot').forEach(s=>s.classList.remove('sel'));
-  el.classList.add('sel');
-  const tzLabel = getUserTZLabel();
-  document.getElementById('selSummary').textContent=`📅 Presentación de Ruta 500 · ${DAYS_FULL[selDate.getDay()]} ${selDate.getDate()} de ${MONTHS[selDate.getMonth()].toLowerCase()} · ${localLabel} (tu hora)`;
-  trackFunnel('ElegirHorario');
-  const form=document.getElementById('bForm');
-  form.classList.add('show');
-  form.scrollIntoView({behavior:'smooth',block:'nearest'});
-}
-
-function toggleSubmitBtn(){
-  const checked = document.getElementById('fQualified').checked;
-  document.getElementById('submitBtn').disabled = !checked;
-  const hint = document.getElementById('submitHint');
-  if(hint) hint.style.display = checked ? 'none' : 'block';
-}
-
-function submitBooking(){
-  const name=document.getElementById('fName').value.trim();
-  const qualified=document.getElementById('fQualified').checked;
-
-  if(!name){alert('Por favor escribe tu nombre completo.');return;}
-  if(!qualified){alert('Este programa es para cantantes y artistas cristianos, y la comunidad tiene membresía paga. Por favor marca la casilla si aplica para ti.');return;}
-  if(!selDate||!selSlot){alert('Por favor selecciona una fecha y hora.');return;}
-
-  const localLabel = fmtLocalTime(convertSlotToLocal(selDate, selSlot));
-  const tzLabel = getUserTZLabel();
-  const dateStr=`${DAYS_FULL[selDate.getDay()]} ${selDate.getDate()} de ${MONTHS[selDate.getMonth()].toLowerCase()}`;
-  const [ch,cm]=selSlot.split(':').map(Number);
-  const colLabel = `${String(ch>12?ch-12:(ch===0?12:ch)).padStart(2,'0')}:${String(cm).padStart(2,'0')} ${ch>=12?'PM':'AM'}`;
-  const WA_NUMBER = '573003930976';
-  let waMsg = `Hola, soy ${name} y quiero conocer la comunidad Ruta 500 🚀
-Reservé la presentación en vivo:
-📅 ${dateStr}
-🇨🇴 ${colLabel} hora Colombia`;
-  if(String(localLabel).replace(/\s/g,'').toLowerCase() !== colLabel.replace(/\s/g,'').toLowerCase()){
-    waMsg += `
-🕐 ${localLabel} hora de mi país`;
+$("cardForm").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  if (!sel) return;
+  const btn = $("enviar"), error = $("error");
+  btn.disabled = true; btn.textContent = "Agendando…"; error.classList.add("hide");
+  const inicio = new Date(sel), fin = new Date(sel + CONFIG.duracionMin * 60e3);
+  try {
+    const r = await fetch(CONFIG.hookReservar, { method: "POST", body: new URLSearchParams({
+      start: inicio.toISOString(), end: fin.toISOString(),
+      nombre: $("nombre").value.trim(), artista: $("artista").value.trim()
+    }) });
+    let j = null; try { j = JSON.parse(await r.text()); } catch (e) {}
+    if (j && j.ok) {
+      $("okFecha").textContent = fmtDia.format(inicio) + " · " + fmtHora.format(inicio) + " – " + fmtHora.format(fin);
+      if (j.meet) { $("okMeetLink").href = j.meet; $("okMeetLink").textContent = j.meet; $("okMeet").classList.remove("hide"); }
+      const z = d => d.toISOString().replace(/[-:]|\.\d{3}/g, "");
+      const c = new URL("https://calendar.google.com/calendar/render");
+      c.searchParams.set("action", "TEMPLATE");
+      c.searchParams.set("text", CONFIG.titulo);
+      c.searchParams.set("dates", z(inicio) + "/" + z(fin));
+      if (j.meet) c.searchParams.set("details", "Enlace de la reunión: " + j.meet);
+      $("okCal").href = c;
+      $("flow").classList.add("hide"); $("ok").classList.remove("hide"); window.scrollTo(0, 0);
+    } else {
+      await cargar();
+      $("estado").textContent = "Ese horario acaba de ser tomado. Elige otro, por favor.";
+      $("estado").classList.remove("hide");
+    }
+  } catch (err) {
+    error.textContent = "No pudimos agendar tu sesión. Revisa tu conexión e intenta de nuevo.";
+    error.classList.remove("hide");
   }
-  const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(waMsg)}`;
+  btn.disabled = false; btn.textContent = "Confirmar mi sesión";
+});
 
-  if(typeof fbq !== 'undefined') {
-    fbq('track', 'Schedule', {value: 39.00, currency: 'USD'});
-    fbq('track', 'Lead', {value: 39.00, currency: 'USD'});
-  }
-
-  window.location.href = waUrl;
-}
-
-renderCalendar();
+cargar();
 </script>
-
-
-
 </body>
 </html>
