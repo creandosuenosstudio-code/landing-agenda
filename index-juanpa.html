@@ -210,13 +210,14 @@ const CONFIG = {
   descripcion: "Solo tú y Juanpa, por videollamada. Elige el día y la hora que mejor te quede.",
   duracionMin: 45,
   // Horario de atención en hora de Colombia. 0 = domingo … 6 = sábado.
+  // Cada día lleva uno o varios bloques [inicio, fin]; de 1 a 2 pm es el almuerzo y no se ofrece.
   horario: {
-    1: ["10:00", "17:00"],
-    2: ["10:00", "17:00"],
-    3: ["10:00", "17:00"],
-    4: ["10:00", "17:00"],
-    5: ["10:00", "17:00"],
-    6: ["09:00", "13:00"]
+    1: [["10:00", "13:00"], ["14:00", "17:00"]],
+    2: [["10:00", "13:00"], ["14:00", "17:00"]],
+    3: [["10:00", "13:00"], ["14:00", "17:00"]],
+    4: [["10:00", "13:00"], ["14:00", "17:00"]],
+    5: [["10:00", "13:00"], ["14:00", "17:00"]],
+    6: [["09:00", "13:00"]]
   },
   anticipacionHoras: 4,   // no se puede reservar con menos de estas horas
   diasAdelante: 30,       // hasta cuántos días hacia adelante se puede reservar
@@ -252,16 +253,18 @@ function construirDias(ahora) {
   const hoyCol = new Date(ahora - COL); // sus campos UTC son la fecha en Colombia
   for (let i = 0; i <= CONFIG.diasAdelante; i++) {
     const d = new Date(Date.UTC(hoyCol.getUTCFullYear(), hoyCol.getUTCMonth(), hoyCol.getUTCDate() + i));
-    const h = CONFIG.horario[d.getUTCDay()];
-    if (!h) continue;
-    const [h1, m1] = h[0].split(":").map(Number), [h2, m2] = h[1].split(":").map(Number);
-    const fin = d.getTime() + (h2 * 60 + m2) * 60e3 + COL;
+    const bloques = CONFIG.horario[d.getUTCDay()];
+    if (!bloques) continue;
     const slots = [];
-    for (let t = d.getTime() + (h1 * 60 + m1) * 60e3 + COL; t + CONFIG.duracionMin * 60e3 <= fin; t += CONFIG.duracionMin * 60e3) {
-      const e = t + CONFIG.duracionMin * 60e3;
-      if (t < min) continue;
-      if (busy.some(b => t < b[1] && e > b[0])) continue;
-      slots.push(t);
+    for (const h of bloques) {
+      const [h1, m1] = h[0].split(":").map(Number), [h2, m2] = h[1].split(":").map(Number);
+      const fin = d.getTime() + (h2 * 60 + m2) * 60e3 + COL;
+      for (let t = d.getTime() + (h1 * 60 + m1) * 60e3 + COL; t + CONFIG.duracionMin * 60e3 <= fin; t += CONFIG.duracionMin * 60e3) {
+        const e = t + CONFIG.duracionMin * 60e3;
+        if (t < min) continue;
+        if (busy.some(b => t < b[1] && e > b[0])) continue;
+        slots.push(t);
+      }
     }
     if (slots.length) out.set(clave(d), { fecha: d, slots });
   }
