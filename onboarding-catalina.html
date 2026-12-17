@@ -216,13 +216,13 @@ const CONFIG = {
   descripcion: "Tú y Catalina, por videollamada. Elige el día y la hora que mejor te quede.",
   duracionMin: 30,
   // Horario de atención en hora de Colombia. 0 = domingo … 6 = sábado.
-  // Cada día lleva uno o varios bloques [inicio, fin].
+  // Cada día lleva uno o varios bloques [inicio, fin]; de 1 a 2 pm es el almuerzo y no se ofrece.
   horario: {
-    1: [["09:00", "18:00"]],
-    2: [["09:00", "18:00"]],
-    3: [["09:00", "18:00"]],
-    4: [["09:00", "18:00"]],
-    5: [["09:00", "18:00"]]
+    1: [["09:00", "13:00"], ["14:00", "18:00"]],
+    2: [["09:00", "13:00"], ["14:00", "18:00"]],
+    3: [["09:00", "13:00"], ["14:00", "18:00"]],
+    4: [["09:00", "13:00"], ["14:00", "18:00"]],
+    5: [["09:00", "13:00"], ["14:00", "18:00"]]
   },
   // Festivos de Colombia: esos días no se ofrecen cupos (AAAA-MM-DD).
   diasBloqueados: ["2026-12-25", "2027-01-01", "2027-01-11", "2027-03-22", "2027-03-25", "2027-03-26", "2027-05-10", "2027-05-31", "2027-06-07", "2027-07-05", "2027-07-20", "2027-08-16", "2027-10-18", "2027-11-01", "2027-11-15", "2027-12-08"],
