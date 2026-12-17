@@ -406,7 +406,8 @@ $("form").addEventListener("submit", async ev => {
       const horaCol = new Intl.DateTimeFormat("es", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: "America/Bogota" }).format(inicio);
       const mismaHora = horaCol === fmtHora.format(inicio);
       const msg = "Hola 👋 Acabo de agendar mi sesión 1 a 1 con Juanpa para el " + fmtDiaLocal.format(inicio) + " a las " + fmtHora.format(inicio) +
-        (mismaHora ? " (hora Colombia)" : " (mi hora) · " + horaCol + " hora Colombia") + ".\n\nNombre: " + nombre + "\nNombre artístico: " + artista;
+        (mismaHora ? " (hora Colombia)" : " (mi hora) · " + horaCol + " hora Colombia") + ".\n\nNombre: " + nombre + "\nNombre artístico: " + artista +
+        (j.meet ? "\n\nEnlace de la reunión (Google Meet): " + j.meet : "");
       $("okWa").href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(msg);
       $("paso2").classList.add("hide"); $("paso3").classList.remove("hide");
       window.scrollTo({ top: 0, behavior: "smooth" });
