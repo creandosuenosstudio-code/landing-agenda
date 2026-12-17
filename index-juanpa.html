@@ -98,7 +98,11 @@
   .done p { color:var(--text2); margin:0 auto 6px; max-width:420px; }
   .when { color:var(--text) !important; font-weight:800; font-size:17px; margin-top:14px !important; }
   .done a { color:var(--neon); word-break:break-all; font-weight:700; }
-  .ghost { display:inline-block; margin-top:18px; padding:12px 18px; border-radius:12px; border:1px solid var(--border2); text-decoration:none; }
+  .paso-wa { color:var(--text) !important; font-weight:700; margin-top:20px !important; }
+  .wa { display:inline-flex; align-items:center; gap:10px; margin-top:10px; padding:15px 24px; border-radius:14px; background:#25D366; color:#04220f !important; font-weight:900; font-size:16px; text-decoration:none; box-shadow:0 10px 30px rgba(37,211,102,.25); word-break:normal !important; }
+  .wa:hover { filter:brightness(1.07); }
+  .wa svg { width:22px; height:22px; fill:#04220f; }
+  .ghost { display:inline-block; margin-top:14px; padding:12px 18px; border-radius:12px; border:1px solid var(--border2); text-decoration:none; }
   .ghost:hover { background:rgba(0,200,224,.12); }
   footer { text-align:center; color:#4d4d60; font-size:12px; margin-top:22px; }
 
@@ -185,7 +189,9 @@
         <p class="when" id="okFecha"></p>
         <p>Te enviamos un correo de confirmación con el enlace de la reunión a <b id="okCorreo"></b>, y 30 minutos antes te llega un recordatorio. Si no lo ves, revisa spam o promociones.</p>
         <p id="okMeet" class="hide">Enlace de la reunión: <a id="okMeetLink" target="_blank" rel="noopener"></a></p>
-        <a class="ghost" id="okCal" target="_blank" rel="noopener">Añadir a mi calendario</a>
+        <p class="paso-wa">Último paso: confírmanos tu sesión por WhatsApp.</p>
+        <a class="wa" id="okWa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm5.300 14.100c-.200.600-1.300 1.200-1.800 1.200-.500.100-1 .200-3.300-.700-2.800-1.100-4.500-3.900-4.700-4.100-.100-.200-1.100-1.500-1.100-2.800s.700-2 1-2.300c.200-.200.500-.300.700-.300h.500c.200 0 .400 0 .600.500l.900 2.100c.100.200.100.400 0 .500l-.400.600-.300.400c-.100.100-.300.300-.100.600.200.300.800 1.300 1.700 2.100 1.200 1 2.100 1.400 2.400 1.500.300.100.500.100.600-.100l.800-1c.200-.300.400-.200.600-.100l2 .900c.300.100.500.200.500.300.100.100.100.600-.100 1.200z"/></svg>Confirmar por WhatsApp</a>
+        <div><a class="ghost" id="okCal" target="_blank" rel="noopener">Añadir a mi calendario</a></div>
       </div>
     </section>
   </div>
@@ -221,6 +227,7 @@ const CONFIG = {
   },
   anticipacionHoras: 4,   // no se puede reservar con menos de estas horas
   diasAdelante: 30,       // hasta cuántos días hacia adelante se puede reservar
+  whatsapp: "573003930976",   // número que recibe el mensaje de confirmación (con indicativo, sin +)
   hookDisponibilidad: "https://hook.us2.make.com/wakt2wygjcfcdewvc9mkzzpy2iqex4vg",
   hookReservar: "https://hook.us2.make.com/mtdq4duox2obm15gt8izak8kwmft9wt6"
 };
@@ -396,6 +403,11 @@ $("form").addEventListener("submit", async ev => {
       c.searchParams.set("dates", z(inicio) + "/" + z(fin));
       if (j.meet) c.searchParams.set("details", "Enlace de la reunión: " + j.meet);
       $("okCal").href = c;
+      const horaCol = new Intl.DateTimeFormat("es", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: "America/Bogota" }).format(inicio);
+      const mismaHora = horaCol === fmtHora.format(inicio);
+      const msg = "Hola 👋 Acabo de agendar mi sesión 1 a 1 con Juanpa para el " + fmtDiaLocal.format(inicio) + " a las " + fmtHora.format(inicio) +
+        (mismaHora ? " (hora Colombia)" : " (mi hora) · " + horaCol + " hora Colombia") + ".\n\nNombre: " + nombre + "\nNombre artístico: " + artista;
+      $("okWa").href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(msg);
       $("paso2").classList.add("hide"); $("paso3").classList.remove("hide");
       window.scrollTo({ top: 0, behavior: "smooth" });
     } else {
