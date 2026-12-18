@@ -176,7 +176,7 @@
           <input id="artista" required maxlength="80" placeholder="Como te conocen como artista">
           <label for="correo">Correo electrónico</label>
           <input id="correo" type="email" required maxlength="120" autocomplete="email" inputmode="email" placeholder="tucorreo@ejemplo.com">
-          <p class="hint">A este correo te llega la confirmación con el enlace de la reunión.</p>
+          <p class="hint">A este correo te llega la confirmación con el enlace de la reunión. Si no la ves en tu bandeja de entrada, revisa la carpeta de correo no deseado (spam).</p>
           <button class="cta" id="enviar" type="submit">Confirmar mi sesión</button>
           <p class="err hide" id="error"></p>
         </form>
@@ -187,7 +187,8 @@
         <div class="check"><svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></div>
         <h2>¡Tu sesión quedó agendada!</h2>
         <p class="when" id="okFecha"></p>
-        <p>Te enviamos un correo de confirmación con el enlace de la reunión a <b id="okCorreo"></b>, y 30 minutos antes te llega un recordatorio. Si no lo ves, revisa spam o promociones.</p>
+        <p>Te enviamos un correo de confirmación con el enlace de la reunión a <b id="okCorreo"></b>, y 30 minutos antes te llega un recordatorio.</p>
+        <p><b>¿No ves el correo?</b> Revisa tu carpeta de correo no deseado (spam) o promociones y márcalo como "No es spam" para que el recordatorio te llegue a la bandeja de entrada.</p>
         <p id="okMeet" class="hide">Enlace de la reunión: <a id="okMeetLink" target="_blank" rel="noopener"></a></p>
         <p class="paso-wa">Último paso: confírmanos tu sesión por WhatsApp.</p>
         <a class="wa" id="okWa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm5.300 14.100c-.200.600-1.300 1.200-1.800 1.200-.500.100-1 .200-3.300-.700-2.800-1.100-4.500-3.900-4.700-4.100-.100-.200-1.100-1.500-1.100-2.800s.700-2 1-2.300c.200-.200.500-.300.700-.300h.500c.200 0 .400 0 .600.500l.900 2.100c.100.200.100.400 0 .500l-.400.600-.300.400c-.100.100-.300.300-.100.600.200.300.800 1.300 1.700 2.100 1.200 1 2.100 1.400 2.400 1.500.300.100.500.100.600-.100l.800-1c.200-.300.400-.200.600-.100l2 .900c.300.100.500.200.500.300.100.100.100.600-.100 1.200z"/></svg>Confirmar por WhatsApp</a>
